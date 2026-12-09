@@ -310,12 +310,12 @@ body.proj .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.2.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.3.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -613,41 +613,19 @@ function echanger(kind, i, j) {
 }
 function genererFinal() {
   S.meetings = S.meetings.filter(m => m.kind === 'poule');
-  const sortants = [], repeches = [], autres = [];
+  const sortants = [], autres = [];
   S.pools.forEach((p, pi) => {
     const st = statsPoule(pi);
     classerPoule(pi).forEach((s, pos) => {
       const o = { id: s.id, pos, s: st[s.id], pool: pi };
-      if (pos < S.set.out) sortants.push(o); else if (pos < S.set.out + S.set.rep) repeches.push(o); else autres.push(o);
+      (pos < S.set.out ? sortants : autres).push(o);
     });
   });
-  [sortants, repeches, autres].forEach(l => l.sort(compareCroise));
-  const D = sortants.length, R = repeches.length;
-  let qualifRep = [], barrage = [], resteRep = [];
-  if (R > 0) {
-    const k = puiss2(D + 1) - D;
-    if (R >= 2 * k) { barrage = repeches.slice(0, 2 * k); resteRep = repeches.slice(2 * k); }
-    else if (R > k) { const b = 2 * k - R; qualifRep = repeches.slice(0, b); barrage = repeches.slice(b); }
-    else qualifRep = repeches;
-  }
-  // barrage : meilleur contre moins bon, en évitant deux équipes de la même poule
-  const paires = [];
-  const reste = barrage.slice();
-  while (reste.length) {
-    const a = reste.shift();
-    let j = reste.length - 1;
-    while (j > 0 && reste[j].pool === a.pool) j--;
-    paires.push([a, reste.splice(j, 1)[0]]);
-  }
-  const vainqBar = [], perdBar = [];
-  paires.forEach(([a, b]) => {
-    const m = nouvelleRencontre({ kind: 'barrage', round: 0, a: { t: a.id }, b: { t: b.id } });
-    vainqBar.push({ m: m.id, w: 1, p: [a.pool, b.pool], c: 1 }); perdBar.push({ m: m.id, w: 0, p: [a.pool, b.pool], c: 1 });
-  });
-  const eq = o => ({ t: o.id, p: [o.pool], c: o.pos === 0 ? 0 : 1 });
-  const principal = [...sortants.map(eq), ...qualifRep.map(eq), ...vainqBar];
-  const conso = [...perdBar, ...resteRep.map(eq), ...autres.map(eq)].map(x => Object.assign(x, { c: 1 }));
-  S.final = { slots: { tab: croiser(principal), cons: croiser(conso) } };
+  [sortants, autres].forEach(l => l.sort(compareCroise));
+  // classe 0 = meilleure place du tableau (1ers en principal, 1ers non sortants en repêchage) : ils affrontent un moins bien classé d'une autre poule
+  const principal = sortants.map(o => ({ t: o.id, p: [o.pool], c: o.pos === 0 ? 0 : 1 }));
+  const repechage = autres.map(o => ({ t: o.id, p: [o.pool], c: o.pos === S.set.out ? 0 : 1 }));
+  S.final = { slots: { tab: croiser(principal), cons: croiser(repechage) } };
   construire('tab'); construire('cons'); renumeroter();
 }
 function classementGeneral() {
@@ -661,11 +639,13 @@ function classementGeneral() {
 }
 
 /* ---------- libellés ---------- */
+const debutRep = () => S.final && S.final.slots ? S.final.slots.tab.filter(x => !x.bye).length + 1 : 0;
 const nomTour = n => ({ 2: 'Finale', 4: '1/2', 8: '1/4', 16: '1/8', 32: '1/16', 64: '1/32' }[n] || '');
 function libelle(m) {
   if (m.kind === 'poule') return 'Poule ' + LETTRES[m.pool];
   if (m.kind === 'barrage') return 'Barrage';
   if (m.kind === 'tab' && m.lo === 1) return nomTour(m.n);
+  if (m.kind === 'cons' && m.lo === debutRep()) return 'Repêchage · ' + nomTour(m.n);
   return m.n === 2 ? `Places ${m.lo}–${m.hi}` : `Places ${m.lo}–${m.hi} · ${nomTour(m.n)}`;
 }
 function nomRef(ref) {
@@ -819,8 +799,8 @@ function vuePoules() {
     return `<div class="carte"><div class="bandeau">Poule ${LETTRES[pi]}<span class="sp"></span><span class="pill">${nf}/${ms.length}</span></div>
       <table><thead><tr><th></th><th style="text-align:left">Équipe</th><th title="Rencontres jouées">J</th><th title="Victoires">V</th><th title="Points marqués">Pts+</th><th title="Points encaissés">Pts−</th><th title="Point average">Diff</th><th title="Matchs gagnés – perdus">Matchs</th></tr></thead>
       <tbody>${cl.map((s, k) => {
-        const cls = k < S.set.out ? 'q' : k < S.set.out + S.set.rep ? 'r' : '';
-        return `<tr class="${cls}"><td class="rg">${k + 1}</td><td class="eq">${esc(nomEq(s.id))}${cls ? `<span class="tag ${cls}">${cls === 'q' ? 'Q' : 'R'}</span>` : ''}<small>${esc(T(s.id)?.ly)}</small></td><td>${s.j}</td><td><b>${s.v}</b></td><td>${s.pf}</td><td>${s.pc}</td><td>${s.pf - s.pc > 0 ? '+' : ''}${s.pf - s.pc}</td><td>${s.mw}–${s.ml}</td></tr>`;
+        const cls = k < S.set.out ? 'q' : '';
+        return `<tr class="${cls}"><td class="rg">${k + 1}</td><td class="eq">${esc(nomEq(s.id))}${cls ? `<span class="tag q" title="Tableau principal">TP</span>` : ''}<small>${esc(T(s.id)?.ly)}</small></td><td>${s.j}</td><td><b>${s.v}</b></td><td>${s.pf}</td><td>${s.pc}</td><td>${s.pf - s.pc > 0 ? '+' : ''}${s.pf - s.pc}</td><td>${s.mw}–${s.ml}</td></tr>`;
       }).join('')}</tbody></table>
       <div class="rencs">${ms.map(ligneRencontre).join('')}</div></div>`;
   }).join('')}</div>`;
@@ -865,17 +845,18 @@ function vueTableau() {
   if (proj) {
     const fin = S.meetings.filter(m => m.kind !== 'poule');
     if (fin.every(m => resultat(m).done)) return `<div class="sect"><div class="bandeau">${ic('coupe')} Classement général</div><div class="classgen">${cg.map((id, k) => `<div class="cg p${k + 1}"><b>${k + 1}</b><span>${id ? esc(nomEq(id)) + ` <small>${esc(T(id)?.ly)}</small>` : ''}</span></div>`).join('')}</div></div>`;
-    const barEnCours = S.meetings.some(m => m.kind === 'barrage' && !resultat(m).done);
-    const ms = S.meetings.filter(m => m.kind === 'tab' && m.lo === 1);
-    const prof = [...new Set(ms.map(m => m.round))].sort((a, b) => a - b);
-    return `${barEnCours ? `<div class="sect"><div class="bandeau">Barrage des repêchés</div><div class="classgen">${S.meetings.filter(m => m.kind === 'barrage').map(carteFinale).join('')}</div></div>` : ''}
-      <div class="sect"><div class="bandeau">${ic('coupe')} Tableau principal</div><div class="cols">${prof.map(p => `<div class="col" style="justify-content:space-around;align-self:stretch"><h4>${nomTour(ms.find(m => m.round === p).n)}</h4>${ms.filter(m => m.round === p).sort((a, b) => a.no - b.no).map(carteFinale).join('')}</div>`).join('')}</div></div>`;
+    const chemin = (kind, titre) => {
+      const lo = kind === 'tab' ? 1 : debutRep();
+      const ms = S.meetings.filter(m => m.kind === kind && m.lo === lo);
+      if (!ms.length) return '';
+      const prof = [...new Set(ms.map(m => m.round))].sort((a, b) => a - b);
+      return `<div class="sect"><div class="bandeau">${titre}</div><div class="cols">${prof.map(p => `<div class="col" style="justify-content:space-around;align-self:stretch"><h4>${nomTour(ms.find(m => m.round === p).n)}</h4>${ms.filter(m => m.round === p).sort((a, b) => a.no - b.no).map(carteFinale).join('')}</div>`).join('')}</div></div>`;
+    };
+    return chemin('tab', ic('coupe') + ' Tableau principal') + chemin('cons', ic('refaire') + ' Tableau repêchage');
   }
   const finaleJouee = S.meetings.some(m => m.kind !== 'poule' && (m.court !== null || m.ff || m.sc.some(x => x)));
-  const bar = S.meetings.some(m => m.kind === 'barrage');
-  return `${bar ? `<div class="sect"><div class="bandeau">Barrage des repêchés</div>${colonnes('barrage')}</div>` : ''}
-    <div class="sect"><div class="bandeau">${ic('coupe')} Tableau principal<span class="sp"></span>${finaleJouee ? '' : `<button class="btn blanc" data-regenerer aria-label="Refaire le tableau (code)" title="Refaire le tableau (code)" style="min-height:44px">${ic('refaire')}</button>`}</div>${colonnes('tab') || '<div class="vide">—</div>'}</div>
-    ${S.meetings.some(m => m.kind === 'cons') ? `<div class="sect"><div class="bandeau">Matchs de classement</div>${colonnes('cons')}</div>` : ''}
+  return `<div class="sect"><div class="bandeau">${ic('coupe')} Tableau principal<span class="sp"></span>${finaleJouee ? '' : `<button class="btn blanc" data-regenerer aria-label="Refaire le tableau (code)" title="Refaire le tableau (code)" style="min-height:44px">${ic('refaire')}</button>`}</div>${colonnes('tab') || '<div class="vide">—</div>'}</div>
+    ${S.meetings.some(m => m.kind === 'cons') ? `<div class="sect"><div class="bandeau">${ic('refaire')} Tableau repêchage</div>${colonnes('cons')}</div>` : ''}
     <div class="sect"><div class="bandeau">Classement général<span class="sp"></span><button class="btn blanc" data-palmares aria-label="Imprimer le palmarès" title="Imprimer le palmarès" style="min-height:44px">${ic('coupe')} ${ic('print')}</button></div><div class="classgen">${cg.map((id, k) => `<div class="cg p${k + 1}"><b>${k + 1}</b><span>${id ? esc(nomEq(id)) + ` <small>${esc(T(id)?.ly)}</small>` : '<small>—</small>'}</span></div>`).join('')}</div></div>`;
 }
 
@@ -902,7 +883,6 @@ function vuePrep() {
       <div class="reg"><span class="lbl">${ic('terrain')} Terrains</span>${stepper('courts', s.courts, 1, 16)}</div>
       <div class="reg"><span class="lbl">${ic('volant')} Points par match</span>${stepper('pts', s.pts, 5, 21, lanceVerrou)}</div>
       <div class="reg"><span class="lbl">${ic('coupe')} Sortants / poule</span>${stepper('out', s.out, 1, 4, !!S.final)}</div>
-      <div class="reg"><span class="lbl">${ic('refaire')} Repêchés / poule</span>${stepper('rep', s.rep, 0, 3, !!S.final)}</div>
       <div class="reg"><span class="lbl">${ic('cadenas')} Code</span><input type="text" id="code" inputmode="numeric" maxlength="4" value="${esc(s.code)}" style="width:110px;text-align:center;font-size:22px;letter-spacing:6px" aria-label="Code enseignant" title="Code enseignant"></div>
       <div class="barre">
         <button class="btn blanc" data-sauver aria-label="Sauvegarder dans un fichier" title="Sauvegarder dans un fichier">${ic('sauver')}</button>
@@ -1025,13 +1005,13 @@ function renommer(id) {
 }
 function aide() {
   const l = [
-    ['reglages', '<b>Préparation</b> (code, 0000 au départ) : terrains, points par match, sortants et repêchés par poule, équipes et lycées, tirage au sort, puis Lancer.'],
+    ['reglages', '<b>Préparation</b> (code, 0000 au départ) : terrains, points par match, sortants par poule, équipes et lycées, tirage au sort, puis Lancer.'],
     ['de', '<b>Tirage</b> : poules de 3 (4 si besoin), en évitant deux équipes du même lycée dans une poule.'],
     ['grip', '<b>File d\'attente</b> : glisser une rencontre sur un terrain libre, ou la toucher puis toucher le terrain. Les équipes qui attendent depuis le plus longtemps sont en tête.'],
     ['volant', '<b>Score</b> : toucher SH, SD, DH, DD ou DMx sur le terrain. Changement de ½ terrain à mi-parcours. Après le DMx, le terrain se libère.'],
     ['drapeau', '<b>Forfait</b> : rencontre perdue 5 matchs à 0. ' + ic('retour') + ' remet la rencontre en attente.'],
     ['classement', '<b>Poules</b> : victoire = plus de points sur la rencontre, puis plus de matchs gagnés. Égalité à 2 : rencontre particulière. À 3 et plus : point average, match average, puis point average DMx, DD, DH, SD, SH. Toucher une rencontre pour corriger.'],
-    ['coupe', '<b>Tableau final</b> : à la fin des poules. Un 1er de poule rencontre un 2e d\'une autre poule ; deux équipes d\'une même poule sont séparées (haut / bas du tableau). Barrage entre repêchés, puis matchs de classement pour toutes les places.'],
+    ['coupe', '<b>Tableau final</b> : à la fin des poules. Les sortants de chaque poule forment le tableau principal, toutes les autres équipes le tableau repêchage. Le mieux classé rencontre un moins bien classé d\'une autre poule ; deux équipes d\'une même poule sont séparées (haut / bas du tableau). Matchs de classement pour toutes les places.'],
     ['grip', '<b>Modifier le tableau</b> : glisser une équipe sur une autre pour les échanger (ou toucher ' + ic('grip') + ' puis une autre équipe), tant qu\'aucune rencontre du tableau n\'a commencé.'],
     ['projo', '<b>Projection</b> : les pages Poules et Tableau final tiennent en entier sur l\'écran.'],
     ['print', '<b>Imprimer</b> : résultats complets ou palmarès, sur papier ou en PDF.']
@@ -1223,8 +1203,19 @@ document.addEventListener('pointermove', e => {
     } else return;
   }
   e.preventDefault();
+  // défilement automatique près des bords de l'écran
+  drag.vy = e.clientY < 90 ? -14 : e.clientY > window.innerHeight - 70 ? 14 : 0;
+  drag.px = e.clientX; drag.py = e.clientY;
+  if (drag.vy && !drag.auto) drag.auto = setInterval(() => {
+    if (!drag || !drag.vy) return;
+    window.scrollBy(0, drag.vy);
+    survol(drag.px, drag.py);
+  }, 30);
   drag.g.style.left = (e.clientX - drag.ox) + 'px'; drag.g.style.top = (e.clientY - drag.oy) + 'px';
-  const sous = document.elementFromPoint(e.clientX, e.clientY);
+  survol(e.clientX, e.clientY);
+}, { passive: false });
+function survol(x, y) {
+  const sous = document.elementFromPoint(x, y);
   let c;
   if (drag.slot) {
     c = sous && sous.closest('.fr[data-slot]');
@@ -1238,10 +1229,11 @@ document.addEventListener('pointermove', e => {
   document.querySelectorAll('.court.over').forEach(x => x !== c && x.classList.remove('over'));
   if (c) c.classList.add('over');
   drag.cible = c ? +c.dataset.court : null;
-}, { passive: false });
+}
 function finDrag(e, annule) {
   if (!drag || (e && e.pointerId !== drag.pid)) return;
   const d = drag; drag = null;
+  if (d.auto) clearInterval(d.auto);
   if (d.on) {
     d.g.remove();
     document.body.classList.remove('cible-slot');
