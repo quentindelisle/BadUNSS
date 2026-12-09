@@ -327,12 +327,12 @@ body.proj .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.4.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.4.1</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.4.0';
+const VERSION = '1.4.1';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -1298,7 +1298,14 @@ $('#bInstall').onclick = async () => {
 };
 majInstall();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  // Mise à jour automatique : dès qu'une nouvelle version est en ligne, l'appli se recharge une fois
+  const dejaControlee = !!navigator.serviceWorker.controller;
+  let recharge = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (dejaControlee && !recharge) { recharge = true; location.reload(); } });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    r.update();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') r.update(); });
+  }).catch(() => { }));
 }
 
 rendre();
