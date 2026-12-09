@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "BadUNSS · Tournoi de badminton",
+  "short_name": "BadUNSS",
+  "description": "Tournoi de badminton par équipes, formule UNSS",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F0F7F3",
+  "theme_color": "#204DB9",
+  "categories": ["education", "sports"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
