@@ -155,7 +155,7 @@ tr.r td.rg{background:var(--g2);color:var(--vert)}
 .lock{opacity:.5;pointer-events:none}
 input[type=text]{font:inherit;font-size:17px;border:2px solid var(--ligne);border-radius:10px;padding:10px;min-height:50px;width:100%;background:#fff;color:var(--txt)}
 input[type=text]:focus{outline:none;border-color:var(--bleu)}
-.trow{display:grid;grid-template-columns:36px 1.3fr 1fr 52px;gap:6px;align-items:center;margin-bottom:6px}
+.trow{display:grid;grid-template-columns:36px 1.2fr 1fr 1.2fr 52px;gap:6px;align-items:center;margin-bottom:6px}
 .trow .n{font-weight:800;color:var(--gris);text-align:center}
 .trow .btn{min-height:50px;min-width:50px;padding:0}
 .barre{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -206,6 +206,66 @@ input[type=text]:focus{outline:none;border-color:var(--bleu)}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--txt);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 #print{display:none}
 .hbtn.on{background:rgba(255,255,255,.25);box-shadow:inset 0 -4px 0 #fff}
+/* ---- molette graduée ---- */
+.rouew{position:relative;margin-top:6px;--vis:5}
+.roue{height:calc(52px * var(--vis));overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);outline:none;overscroll-behavior:contain;touch-action:pan-y}
+.roue::-webkit-scrollbar{display:none}
+.roue .esp{height:calc((52px * var(--vis) - 52px) / 2)}
+.ri{height:52px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;font-weight:700;color:var(--gris);cursor:pointer;font-variant-numeric:tabular-nums}
+.ri span{min-width:2em;text-align:center}
+.ri i{display:block;height:2px;width:14px;background:#b9c6d2;border-radius:2px}
+.ri.g5 i{width:28px;height:3px;background:#8fa1b3}
+.ri.max span{color:var(--vert)}
+.ri.on{color:var(--bleu);font-size:32px;font-weight:900}
+.ri.on i{background:var(--bleu)}
+.bande{position:absolute;left:4px;right:4px;top:50%;height:52px;transform:translateY(-50%);border-top:3px solid var(--bleu);border-bottom:3px solid var(--bleu);border-radius:10px;background:rgba(32,77,185,.07);pointer-events:none}
+.side.gagne .bande{border-color:var(--vert);background:rgba(44,148,104,.09)}
+.bandeau .btn{min-height:44px;min-width:44px}
+@media (max-height:600px){
+  .rouew{--vis:3}.side .big{display:none}.side .snm{min-height:0;font-size:16px}
+  .fen{padding:10px}.fh{margin-bottom:6px}.fh .btn{min-height:44px;min-width:44px}
+  .side{padding:6px}.ff{margin-top:6px}.ff .btn{min-height:48px}.ff .btn.gros{min-height:52px;font-size:18px}
+}
+/* ---- récapitulatif de fin de rencontre ---- */
+table.recap{width:100%;border-collapse:collapse;font-size:18px}
+table.recap th,table.recap td{padding:8px;border-bottom:1px solid var(--ligne);text-align:center}
+table.recap thead th{font-size:17px;color:var(--txt)}
+table.recap tbody th{color:var(--bleu);text-align:left;width:70px}
+table.recap td.w,table.recap th.w{color:var(--vert);font-weight:900}
+table.recap tr.tot td,table.recap tr.tot th{font-weight:900;font-size:20px;background:var(--fond)}
+table.recap svg.i{width:18px;height:18px;vertical-align:-3px;color:var(--rouge)}
+.gagnant{margin-top:12px;background:var(--vert);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:22px;display:flex;gap:10px;justify-content:center;align-items:center}
+.arbr{margin-top:8px;text-align:center;color:var(--gris);font-weight:700;display:flex;gap:6px;justify-content:center;align-items:center}
+/* ---- arbitres ---- */
+.arb{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:10px;background:var(--fond);border:2px solid var(--ligne);padding:0 10px;font-weight:700;font-size:15px;text-align:left}
+.arb svg{width:22px;height:22px;color:var(--vert)}
+.arb.auto{color:var(--gris)}
+.arb.manque{border-color:var(--or);background:#fff8e1}
+.arbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
+.arbc{min-height:64px;border-radius:12px;border:2px solid var(--ligne);background:var(--fond);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:6px 12px;position:relative;text-align:left}
+.arbc b{font-size:18px}.arbc small{color:var(--gris)}
+.arbc i{position:absolute;right:8px;top:6px;font-style:normal;font-size:12px;font-weight:800;color:var(--gris);background:#fff;border-radius:10px;padding:0 6px}
+.arbc.on{border-color:var(--bleu);background:#e9effc}
+.arbc[disabled]{opacity:.35}
+.ptsm{font-size:12px;font-weight:800;color:var(--bleu);background:#e9effc;border-radius:8px;padding:2px 6px}
+svg.i.mini{width:14px;height:14px;vertical-align:-2px;color:var(--rouge)}
+.ffm{font-size:13px;color:var(--rouge);font-weight:700}
+.ffm svg.i{width:14px;height:14px;vertical-align:-2px}
+/* ---- choix segmentés (7 / 11 / 15, arbitrage) ---- */
+.seg{display:inline-flex;border:2px solid var(--bleu);border-radius:14px;overflow:hidden}
+.seg button{min-width:58px;min-height:52px;font-weight:800;font-size:19px;color:var(--bleu);background:#fff;padding:0 12px}
+.seg button+button{border-left:2px solid var(--bleu)}
+.seg button.on{background:var(--bleu);color:#fff}
+/* ---- poules modifiables ---- */
+.pool .pt.mv{touch-action:pan-y;cursor:grab;justify-content:flex-start;border:2px solid transparent}
+.pool .pt.mv .ptn{flex:1}
+.pool .pt.sel{background:#e9effc;border-color:var(--bleu)}
+.pool .pt.over,.pool.over{background:var(--g2);outline:2px dashed var(--vert)}
+.pool h5[data-poolh]{cursor:pointer}
+.trow.th{font-size:13px;font-weight:800;color:var(--gris);margin-bottom:2px}
+.trow.th span{display:flex;align-items:center;gap:4px}
+.trow.th svg{width:16px;height:16px}
+input[disabled]{background:#f3f5f7;color:var(--gris)}
 /* ---- tableau final : repêchage à gauche, principal à droite ---- */
 .deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:16px}
 .demi{background:rgba(255,255,255,.55);border-radius:14px;padding:8px;min-width:0}
@@ -231,36 +291,45 @@ body.proj header{padding-top:2px;padding-bottom:2px}
 body.proj .tab,body.proj .hbtn{min-height:44px;height:44px}
 body.proj .logo img{width:36px;height:36px}
 body.proj main{padding:8px 12px}
-body.proj .grille{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.5em}
-body.proj .carte{padding:.4em}
-body.proj .bandeau{font-size:1em;padding:.25em .9em;margin-bottom:.3em}
-body.proj .bandeau::before,body.proj .bandeau::after{width:.5em;height:.5em;border-width:2px}
+body.fit .grille{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.5em}
+body.fit .carte{padding:.4em}
+body.fit .bandeau{font-size:1em;padding:.25em .9em;margin-bottom:.3em}
+body.fit .bandeau::before,body.fit .bandeau::after{width:.5em;height:.5em;border-width:2px}
 body.proj .bandeau .btn{display:none}
-body.proj .pill{font-size:.85em;padding:0 .5em}
-body.proj table{font-size:1em}
-body.proj th{font-size:.7em;padding:.1em .2em}
-body.proj td{font-size:1em;padding:.2em .2em}
-body.proj td.rg{width:1.8em}
-body.proj td.eq small{font-size:.65em}
-body.proj .tag{font-size:.6em;padding:0 .3em}
-body.proj .rencs{gap:.15em;margin-top:.3em}
-body.proj .renc{min-height:0;padding:.15em .4em;font-size:.85em;border-radius:.4em}
-body.proj .renc .s small{font-size:.7em}
-body.proj .sect{margin-bottom:.5em}
-body.proj .cols,body.proj .arbre{overflow:visible;gap:.5em;padding:0}
-body.proj .deux{gap:.6em;margin:0}
-body.proj .demi{padding:.3em;border-width:2px}
-body.proj .arbre .colc{gap:.3em}
-body.proj .col{min-width:0;gap:.3em}
-body.proj .col h4{font-size:.7em}
-body.proj .fm{padding:.25em .5em;border-radius:.5em}
-body.proj .fm .fl{font-size:.7em}
-body.proj .fm .fr{font-size:.95em;padding:.05em 0}
+body.fit .pill{font-size:.85em;padding:0 .5em}
+body.fit table{font-size:1em}
+body.fit th{font-size:.7em;padding:.1em .2em}
+body.fit td{font-size:1em;padding:.2em .2em}
+body.fit td.rg{width:1.8em}
+body.fit td.eq small{font-size:.65em}
+body.fit .tag{font-size:.6em;padding:0 .3em}
+body.fit .rencs{gap:.15em;margin-top:.3em}
+body.fit .renc{min-height:0;padding:.15em .4em;font-size:.85em;border-radius:.4em}
+body.fit .renc .s small{font-size:.7em}
+body.fit .sect{margin-bottom:.5em}
+body.fit .cols,body.fit .arbre{overflow:visible;gap:.5em;padding:0}
+body.fit .deux{gap:.6em;margin:0}
+body.fit .demi{padding:.3em;border-width:2px}
+body.fit .arbre .colc{gap:.3em}
+body.fit .col{min-width:0;gap:.3em}
+body.fit .col h4{font-size:.7em}
+body.fit .fm{padding:.25em .5em;border-radius:.5em}
+body.fit .fm .fl{font-size:.7em}
+body.fit .fm .fr{font-size:.95em;padding:.05em 0}
 body.proj .sgrip{display:none}
-body.proj .prog{font-size:3em}
-body.proj .classgen{grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:.3em}
-body.proj .cg{padding:.25em .6em;gap:.5em}
-body.proj .cg b{width:1.8em;height:1.8em}
+body.fit .sgrip{width:1.5em;height:1.5em;margin:-.2em .1em -.2em -.2em}
+body.fit .sgrip svg{width:1em;height:1em}
+body.fit .bandeau svg.i{width:1.2em;height:1.2em}
+body.fit .bandeau .btn{min-height:1.9em;min-width:1.9em;padding:0 .4em;font-size:.85em;border-radius:.5em}
+body.fit .bandeau .btn svg.i{width:1.1em;height:1.1em}
+body.fit .fm .fr.slot{padding:.05em 0}
+body.fit .reg{font-size:1em}
+body.fit .stit{font-size:.7em;margin:.6em 0 .3em}
+body.fit .mcl{grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.3em}
+body.fit .prog{font-size:3em}
+body.fit .classgen{grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:.3em}
+body.fit .cg{padding:.25em .6em;gap:.5em}
+body.fit .cg b{width:1.8em;height:1.8em}
 @media (max-width:900px),(orientation:portrait){
   .tw{grid-template-columns:minmax(0,1fr)}
   .queue{position:static;order:-1}
@@ -279,6 +348,8 @@ body.proj .cg b{width:1.8em;height:1.8em}
   .side .big{font-size:42px}
   .pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .trow{grid-template-columns:28px 1fr 1fr 50px}
+  .trow .arbi{grid-column:2/4;grid-row:2}
+  .trow.th{display:none}
   .hbtn{width:48px}
 }
 @media print{
@@ -327,12 +398,12 @@ body.proj .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.4.3</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.5.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.4.3';
+const VERSION = '1.5.0';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -370,6 +441,7 @@ const P = {
   projo: '<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
   installer: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/>',
   partage: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
+  sifflet: '<path d="M3 10h10l7-3v4l-4 1a5 5 0 1 1-10 1"/><circle cx="9" cy="14" r="1.3" fill="currentColor"/>',
   liste: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
 };
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
@@ -380,14 +452,21 @@ const $ = s => document.querySelector(s);
 function neuf(reglages) {
   return {
     v: 1,
-    set: reglages || { courts: 4, pts: 15, out: 2, code: '0000' },
+    set: reglages || { courts: 4, ptsP: 15, ptsT: 15, out: 2, arbMode: 'arbitre', code: '0000' },
     teams: [], pools: null, started: false, meetings: [], final: null, seq: 1
   };
+}
+function migrer(d) {
+  const st = d.set || (d.set = {});
+  if (st.ptsP == null) st.ptsP = [7, 11, 15].includes(st.pts) ? st.pts : 15;
+  if (st.ptsT == null) st.ptsT = st.ptsP;
+  if (!st.arbMode) st.arbMode = 'arbitre';
+  return d;
 }
 function charger() {
   try {
     const d = JSON.parse(localStorage.getItem(CLE));
-    if (d && d.v === 1 && Array.isArray(d.teams)) return d;
+    if (d && d.v === 1 && Array.isArray(d.teams)) return migrer(d);
   } catch (e) { }
   return neuf();
 }
@@ -396,6 +475,7 @@ let onglet = 'terrains';
 let deverrouille = false;
 let selQ = null;
 let selSlot = null;
+let selPt = null;
 let proj = false;
 try { proj = localStorage.getItem(CLE + '-proj') === '1'; } catch (e) { }
 let CACHE = new Map();
@@ -414,12 +494,17 @@ function cote(ref) {
   if (!r.done) return null;
   return ref.w ? r.w : r.l;
 }
+// Points d'un match selon la phase : poules ou tableau final (7, 11 ou 15)
+const ptsDe = m => m.kind === 'poule' ? S.set.ptsP : S.set.ptsT;
+// Forfait sur un seul match de la rencontre : m.mff[i] = 'a' ou 'b' (l'équipe qui déclare forfait)
+const ffMatch = (m, i) => m.ff || (m.mff && m.mff[i]) || null;
 function compte(m) {
-  const pts = S.set.pts, pa = [], pb = [];
+  const pts = ptsDe(m), pa = [], pb = [];
   let ta = 0, tb = 0, ma = 0, mb = 0, n = 0;
   for (let i = 0; i < 5; i++) {
     let a = null, b = null;
-    if (m.ff) { a = m.ff === 'a' ? 0 : pts; b = m.ff === 'b' ? 0 : pts; }
+    const ff = ffMatch(m, i);
+    if (ff) { a = ff === 'a' ? 0 : pts; b = ff === 'b' ? 0 : pts; }
     else if (m.sc[i]) { a = m.sc[i][0]; b = m.sc[i][1]; }
     pa.push(a); pb.push(b);
     if (a !== null) { n++; ta += a; tb += b; if (a > b) ma++; else if (b > a) mb++; }
@@ -689,6 +774,47 @@ function nomRef(ref) {
 const surTerrain = i => S.meetings.find(m => m.court === i && !resultat(m).done);
 const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
+/* ---------- arbitres ---------- */
+// Chaque équipe fournit un ou plusieurs arbitres (prénoms séparés par des virgules)
+function arbitres() {
+  return S.teams.flatMap(t => (t.arb || '').split(/[,;\/]+/).map(x => x.trim()).filter(Boolean).map((nom, k) => ({ id: t.id + ':' + k, nom, team: t.id })));
+}
+const arbitre = id => arbitres().find(a => a.id === id);
+const arbNom = id => { const a = arbitre(id); return a ? `${a.nom} (${nomEq(a.team)})` : '?'; };
+const enCoursM = m => m.court !== null && !resultat(m).done;
+function chargeArb(id) { return S.meetings.filter(m => m.arb === id && !m.auto).length; }
+function proposerArbitre(m) {
+  const r = resultat(m);
+  const occupes = new Set(S.meetings.filter(x => x !== m && enCoursM(x) && x.arb && !x.auto).map(x => x.arb));
+  const equipesEnJeu = new Set(S.meetings.filter(x => x !== m && enCoursM(x)).flatMap(x => [resultat(x).A, resultat(x).B]));
+  const dernier = id => Math.max(0, ...S.meetings.filter(x => x.arb === id && x.t0).map(x => x.t0));
+  const c = arbitres().filter(a => a.team !== r.A && a.team !== r.B && !occupes.has(a.id))
+    .map(a => ({ a, k: [equipesEnJeu.has(a.team) ? 1 : 0, chargeArb(a.id), dernier(a.id), Math.random()] }))
+    .sort((x, y) => x.k[0] - y.k[0] || x.k[1] - y.k[1] || x.k[2] - y.k[2] || x.k[3] - y.k[3]);
+  return c.length ? c[0].a.id : null;
+}
+function arbitreValable(m) {
+  if (!m.arb) return false;
+  const a = arbitre(m.arb), r = resultat(m);
+  if (!a || a.team === r.A || a.team === r.B) return false;
+  return !S.meetings.some(x => x !== m && enCoursM(x) && x.arb === m.arb && !x.auto);
+}
+function choisirArbitre(mid) {
+  const m = M(mid), r = resultat(m);
+  const occupes = new Set(S.meetings.filter(x => x !== m && enCoursM(x) && x.arb && !x.auto).map(x => x.arb));
+  const liste = arbitres().filter(a => a.team !== r.A && a.team !== r.B);
+  const v = fenetre(`<div class="fh">${ic('sifflet')}<span class="t">Arbitre<small>${esc(nomEq(r.A))} – ${esc(nomEq(r.B))} · #${m.no}</small></span>${btnFermer}</div>
+    <div class="barre" style="margin-top:0">
+      <button class="btn ${m.auto ? 'vert' : 'blanc'}" data-auto>${ic('equipes')} Auto-arbitrage</button>
+      <button class="btn blanc" data-propose aria-label="Proposer un arbitre" title="Proposer un arbitre">${ic('de')}</button>
+    </div>
+    <div class="arbs">${liste.length ? liste.map(a => `<button class="arbc ${!m.auto && m.arb === a.id ? 'on' : ''}" data-a="${a.id}" ${occupes.has(a.id) ? 'disabled' : ''}><b>${esc(a.nom)}</b><small>${esc(nomEq(a.team))}</small><i>${chargeArb(a.id)}</i></button>`).join('') : `<div class="vide">${ic('sifflet')}<div>—</div></div>`}</div>`);
+  v.querySelector('[data-fermer]').onclick = fermer;
+  v.querySelector('[data-auto]').onclick = () => { m.auto = !m.auto; m.arb = m.auto ? null : proposerArbitre(m); fermer(); change(); };
+  v.querySelector('[data-propose]').onclick = () => { m.auto = false; m.arb = proposerArbitre(m); fermer(); change(); };
+  v.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { m.auto = false; m.arb = b.dataset.a; fermer(); change(); });
+}
+
 /* ---------- file d'attente ---------- */
 function fileAttente() {
   const enJeu = new Set();
@@ -712,20 +838,40 @@ function placerSurTerrain(mid, ci) {
   const q = fileAttente().find(x => x.m.id === mid);
   if (!q || q.busy) return;
   m.court = ci; m.t0 = Date.now(); selQ = null;
+  // arbitrage : réglage de l'appli, puis arbitre proposé dans une équipe qui ne joue pas la rencontre
+  if (m.auto === undefined || m.auto === null) m.auto = S.set.arbMode === 'auto';
+  CACHE = new Map();
+  if (!m.auto && !arbitreValable(m)) m.arb = proposerArbitre(m);
   change();
 }
-function apresSaisie(m) {
+function apresSaisie(m, avant, retour) {
   CACHE = new Map();
   const r = resultat(m);
+  let terrain = null;
   if (r.done) {
     if (!m.t1) m.t1 = Date.now();
-    if (m.court !== null) {
-      const t = m.court; m.court = null;
-      const c = r.c;
-      toast(`Terrain ${t + 1} libre · ${nomEq(r.A)} ${c.ta}–${c.tb} ${nomEq(r.B)}`);
-    }
+    if (m.court !== null) { terrain = m.court; m.court = null; }
   }
   change();
+  if (r.done && !avant) recap(m, terrain);
+  else if (retour) editerRencontre(m.id);
+}
+// Rappel du score à la fin d'une rencontre, avant qu'elle ne quitte le terrain
+function recap(m, terrain) {
+  const r = resultat(m), c = r.c;
+  const ligne = k => {
+    const ff = ffMatch(m, k), a = c.pa[k], b = c.pb[k];
+    return `<tr><th title="${DISC_NOM[k]}">${DISC[k]}</th><td class="${a > b ? 'w' : ''}">${a}${ff === 'a' ? ' ' + ic('drapeau') : ''}</td><td class="${b > a ? 'w' : ''}">${b}${ff === 'b' ? ' ' + ic('drapeau') : ''}</td></tr>`;
+  };
+  const v = fenetre(`<div class="fh">${ic('coupe')}<span class="t">Rencontre terminée<small>${libelle(m)} · #${m.no}${terrain !== null ? ' · T' + (terrain + 1) + ' libre' : ''}</small></span></div>
+    <table class="recap"><thead><tr><th></th><th class="${r.w === r.A ? 'w' : ''}">${esc(nomEq(r.A))}</th><th class="${r.w === r.B ? 'w' : ''}">${esc(nomEq(r.B))}</th></tr></thead>
+    <tbody>${DISC.map((d, k) => ligne(k)).join('')}
+    <tr class="tot"><th>Points</th><td class="${r.w === r.A ? 'w' : ''}">${c.ta}</td><td class="${r.w === r.B ? 'w' : ''}">${c.tb}</td></tr>
+    <tr class="tot"><th>Matchs</th><td>${c.ma}</td><td>${c.mb}</td></tr></tbody></table>
+    <div class="gagnant">${ic('coupe')} ${esc(nomEq(r.w))}</div>
+    ${!m.auto && m.arb ? `<div class="arbr">${ic('sifflet')} ${esc(arbNom(m.arb))}</div>` : ''}
+    <div class="ff"><span></span><button class="btn vert gros" data-ok aria-label="Fermer" title="Fermer">${ic('ok')}</button></div>`, true);
+  v.querySelector('[data-ok]').onclick = fermer;
 }
 
 /* ---------- affichage ---------- */
@@ -740,21 +886,26 @@ function rendre() {
   $('#bPrep').classList.toggle('on', onglet === 'prep');
   const f = { terrains: vueTerrains, classement: vuePoules, tableau: vueTableau, equipes: vueEquipes, prep: vuePrep }[onglet] || vueTerrains;
   document.body.classList.toggle('proj', proj);
+  document.body.classList.toggle('fit', ajustable());
   $('#bProj').classList.toggle('on', proj);
   $('#main').innerHTML = `<div id="vue">${f()}</div>`;
   majChronos();
   ajuster();
 }
 // Mode projection : la page Poules ou Tableau final tient en entier dans l'écran
+// Poules et Tableau final : toute la page tient dans l'écran, sans défilement (tablette, PC, projection)
+const ajustable = () => ['classement', 'tableau'].includes(onglet) && (proj || window.innerWidth >= 700);
 function ajuster() {
   const main = $('#main'), vue = $('#vue');
   if (!vue) return;
-  if (!proj || !['classement', 'tableau'].includes(onglet)) { main.style.fontSize = ''; return; }
+  document.body.classList.toggle('fit', ajustable());
+  if (!ajustable()) { main.style.fontSize = ''; return; }
   const dispoH = window.innerHeight - $('header').offsetHeight - $('footer').offsetHeight - 24;
   const dispoL = main.clientWidth - 24;
-  let f = 24;
+  let f = proj ? 24 : 18;
+  const min = proj ? 10 : 8;
   main.style.fontSize = f + 'px';
-  while (f > 10 && (vue.offsetHeight > dispoH || vue.scrollWidth > dispoL + 1)) { f -= 0.5; main.style.fontSize = f + 'px'; }
+  while (f > min && (vue.offsetHeight > dispoH || vue.scrollWidth > dispoL + 1)) { f -= 0.5; main.style.fontSize = f + 'px'; }
 }
 window.addEventListener('resize', () => requestAnimationFrame(ajuster));
 
@@ -769,13 +920,14 @@ function vueTerrains() {
     const r = resultat(m), c = r.c;
     let prochain = c.pa.findIndex(x => x === null);
     const chips = DISC.map((d, k) => {
-      const ok = c.pa[k] !== null;
+      const ok = c.pa[k] !== null, fm = m.mff && m.mff[k];
       const sc = ok ? (c.pa[k] > c.pb[k] ? `<span class="w">${c.pa[k]}</span>-${c.pb[k]}` : `${c.pa[k]}-<span class="w">${c.pb[k]}</span>`) : '—';
-      return `<button class="chip ${ok ? 'ok' : ''} ${k === prochain ? 'next' : ''}" data-score="${m.id}" data-i="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}"><span>${d}</span><b>${sc}</b></button>`;
+      return `<button class="chip ${ok ? 'ok' : ''} ${k === prochain ? 'next' : ''}" data-score="${m.id}" data-i="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}${fm ? ' · forfait' : ''}"><span>${d}${fm ? ' ' + ic('drapeau', 'mini') : ''}</span><b>${sc}</b></button>`;
     }).join('');
     const ga = c.ta > c.tb || (c.ta === c.tb && c.ma > c.mb), gb = c.tb > c.ta || (c.ta === c.tb && c.mb > c.ma);
     courts.push(`<div class="court busy" data-court="${i}">
-      <div class="chead"><span class="tn">T${i + 1}</span><span class="lab">${libelle(m)} <small>#${m.no}</small></span><span class="timer" data-t0="${m.t0}">${ic('chrono')}<span></span></span></div>
+      <div class="chead"><span class="tn">T${i + 1}</span><span class="lab">${libelle(m)} <small>#${m.no}</small></span><span class="ptsm">${ptsDe(m)} pts</span><span class="timer" data-t0="${m.t0}">${ic('chrono')}<span></span></span></div>
+      <button class="arb ${m.auto ? 'auto' : m.arb ? '' : 'manque'}" data-arb="${m.id}" aria-label="Arbitre" title="Arbitre">${ic('sifflet')}<span>${m.auto ? 'Auto-arbitrage' : m.arb ? esc(arbNom(m.arb)) : 'Arbitre ?'}</span></button>
       <div class="teams">
         <div class="tm ${c.n && ga ? 'win' : ''}"><span class="nm">${esc(nomEq(r.A))}</span><span class="ly">${esc(T(r.A)?.ly)}</span><span class="tot">${c.ta} <small>· ${c.ma} m</small></span></div>
         <div class="vs">–</div>
@@ -883,6 +1035,7 @@ function vueTableau() {
     return `<div class="carte" style="text-align:center"><div class="bandeau">Poules</div>
       <div class="prog">${nf} / ${ms.length}</div>
       <div class="reg" style="max-width:520px;margin:10px auto"><span class="lbl">${ic('coupe')} Sortants / poule</span>${stepper('out', sortantsEff(), 1, maxSortants())}</div>
+      <div class="reg" style="max-width:520px;margin:10px auto"><span class="lbl">${ic('volant')} Points · tableau</span>${choixPts('ptsT', S.set.ptsT, false)}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:800">
         <span class="pill" style="background:var(--g2)">${ic('refaire')} Repêchage : ${S.teams.length - sortantsEff() * S.pools.length}</span>
         <span class="pill" style="background:#e9effc;color:var(--bleu)">${ic('coupe')} Principal : ${sortantsEff() * S.pools.length}</span>
@@ -894,13 +1047,13 @@ function vueTableau() {
   const fin = S.meetings.filter(m => m.kind !== 'poule');
   if (proj && fin.every(m => resultat(m).done)) return classGen('');
   const finaleJouee = fin.some(m => m.court !== null || m.ff || m.sc.some(x => x));
-  const refaire = finaleJouee || proj ? '' : `<button class="btn blanc" data-regenerer aria-label="Refaire le tableau (code)" title="Refaire le tableau (code)" style="min-height:44px">${ic('refaire')}</button>`;
+  const refaire = finaleJouee || proj ? '' : `<button class="btn blanc" data-regenerer aria-label="Refaire le tableau (code)" title="Refaire le tableau (code)">${ic('refaire')}</button>`;
   const deux = `<div class="deux">
     ${demiTableau('cons', ic('refaire') + ' Tableau repêchage', '', !proj)}
     ${demiTableau('tab', ic('coupe') + ' Tableau principal', refaire, !proj)}
   </div>`;
   if (proj) return deux;
-  return deux + classGen(`<button class="btn blanc" data-palmares aria-label="Imprimer le palmarès" title="Imprimer le palmarès" style="min-height:44px">${ic('coupe')} ${ic('print')}</button>`);
+  return deux + classGen(`<button class="btn blanc" data-palmares aria-label="Imprimer le palmarès" title="Imprimer le palmarès">${ic('coupe')} ${ic('print')}</button>`);
 }
 
 function vueEquipes() {
@@ -916,6 +1069,29 @@ function vueEquipes() {
 function stepper(cle, val, min, max, verrou) {
   return `<div class="step ${verrou ? 'lock' : ''}"><button class="btn blanc" data-pas="${cle}" data-d="-1" aria-label="Moins" title="Moins" ${val <= min ? 'disabled' : ''}>${ic('moins')}</button><b>${val}</b><button class="btn blanc" data-pas="${cle}" data-d="1" aria-label="Plus" title="Plus" ${val >= max ? 'disabled' : ''}>${ic('plus')}</button></div>`;
 }
+function choixPts(cle, val, verrou) {
+  return `<div class="seg ${verrou ? 'lock' : ''}">${[7, 11, 15].map(v => `<button class="${v === val ? 'on' : ''}" data-ptsset="${cle}" data-n="${v}" aria-label="${v} points" title="${v} points">${v}</button>`).join('')}</div>`;
+}
+const pouleCommencee = () => S.meetings.some(m => m.kind === 'poule' && commencee(m));
+const tableauCommence = () => S.meetings.some(m => m.kind !== 'poule' && commencee(m));
+const poulesModifiables = () => !!S.pools && !S.final && !pouleCommencee();
+function deplacerEquipe(id, cible) {
+  if (!poulesModifiables() || !cible) return;
+  const pi = S.pools.findIndex(p => p.includes(id));
+  if (pi < 0) return;
+  if (cible.type === 'pt') {
+    if (cible.id === id) return;
+    const pj = S.pools.findIndex(p => p.includes(cible.id));
+    const a = S.pools[pi].indexOf(id), b = S.pools[pj].indexOf(cible.id);
+    S.pools[pi][a] = cible.id; S.pools[pj][b] = id;
+  } else {
+    const pj = cible.pi;
+    if (pj === pi || S.pools[pi].length <= 2) { toast('Poule de 2 équipes minimum'); return; }
+    S.pools[pi] = S.pools[pi].filter(x => x !== id); S.pools[pj].push(id);
+  }
+  if (S.started) lancer(); // rencontres de poule recalculées (aucune n'a commencé)
+  selPt = null; change();
+}
 function vuePrep() {
   const s = S.set, lanceVerrou = S.started;
   const lycees = [...new Set(S.teams.map(t => (t.ly || '').trim()).filter(Boolean))];
@@ -924,7 +1100,9 @@ function vuePrep() {
   return `<div class="prep">
     <div class="carte"><div class="bandeau">${ic('reglages')} Réglages</div>
       <div class="reg"><span class="lbl">${ic('terrain')} Terrains</span>${stepper('courts', s.courts, 1, 16)}</div>
-      <div class="reg"><span class="lbl">${ic('volant')} Points par match</span>${stepper('pts', s.pts, 5, 21, lanceVerrou)}</div>
+      <div class="reg"><span class="lbl">${ic('classement')} Points · poules</span>${choixPts('ptsP', s.ptsP, pouleCommencee())}</div>
+      <div class="reg"><span class="lbl">${ic('tableau')} Points · tableau</span>${choixPts('ptsT', s.ptsT, tableauCommence())}</div>
+      <div class="reg"><span class="lbl">${ic('sifflet')} Arbitrage</span><div class="seg">${[['arbitre', 'Arbitre'], ['auto', 'Auto']].map(([k, t]) => `<button class="${s.arbMode === k ? 'on' : ''}" data-arbmode="${k}">${t}</button>`).join('')}</div></div>
       <div class="reg"><span class="lbl">${ic('coupe')} Sortants / poule</span>${stepper('out', sortantsEff(), 1, maxSortants(), !!S.final)}</div>
       <div class="reg"><span class="lbl">${ic('cadenas')} Code</span><input type="text" id="code" inputmode="numeric" maxlength="4" value="${esc(s.code)}" style="width:110px;text-align:center;font-size:22px;letter-spacing:6px" aria-label="Code enseignant" title="Code enseignant"></div>
       <div class="barre">
@@ -937,17 +1115,17 @@ function vuePrep() {
     </div>
     <div class="carte"><div class="bandeau">${ic('equipes')} Équipes<span class="sp"></span><span class="pill">${S.teams.length}/${MAX_EQ}</span></div>
       <datalist id="lycees">${lycees.map(l => `<option value="${esc(l)}">`).join('')}</datalist>
-      <div class="${lanceVerrou ? 'lock' : ''}">
+      <div class="trow th"><span></span><span>Équipe</span><span>Lycée</span><span>${ic('sifflet')} Arbitre(s)</span><span></span></div>
       ${S.teams.map((t, k) => `<div class="trow"><span class="n">${k + 1}</span>
-        <input type="text" data-nom="${t.id}" value="${esc(t.name)}" placeholder="Équipe ${k + 1}" aria-label="Nom de l'équipe" title="Nom de l'équipe">
-        <input type="text" data-ly="${t.id}" value="${esc(t.ly)}" placeholder="Lycée" list="lycees" aria-label="Lycée" title="Lycée">
-        <button class="btn blanc" data-suppr="${t.id}" aria-label="Supprimer" title="Supprimer">${ic('x')}</button></div>`).join('')}
-      <div class="barre"><button class="btn" data-ajout ${S.teams.length >= MAX_EQ ? 'disabled' : ''} aria-label="Ajouter une équipe" title="Ajouter une équipe">${ic('plus')}</button>
+        <input type="text" data-nom="${t.id}" value="${esc(t.name)}" placeholder="Équipe ${k + 1}" aria-label="Nom de l'équipe" title="Nom de l'équipe" ${lanceVerrou ? 'disabled' : ''}>
+        <input type="text" data-ly="${t.id}" value="${esc(t.ly)}" placeholder="Lycée" list="lycees" aria-label="Lycée" title="Lycée" ${lanceVerrou ? 'disabled' : ''}>
+        <input type="text" class="arbi" data-arbt="${t.id}" value="${esc(t.arb)}" placeholder="Prénom, prénom" aria-label="Arbitre(s) de l'équipe" title="Arbitre(s) de l'équipe">
+        <button class="btn blanc" data-suppr="${t.id}" aria-label="Supprimer" title="Supprimer" ${lanceVerrou ? 'disabled' : ''}>${ic('x')}</button></div>`).join('')}
+      <div class="barre"><button class="btn" data-ajout ${S.teams.length >= MAX_EQ || lanceVerrou ? 'disabled' : ''} aria-label="Ajouter une équipe" title="Ajouter une équipe">${ic('plus')}</button>
       <span style="flex:1"></span>
-      <button class="btn vert" data-tirage ${S.teams.length < 2 ? 'disabled' : ''} aria-label="Tirage au sort des poules" title="Tirage au sort des poules">${ic('de')} Tirage</button></div>
-      </div>
+      <button class="btn vert" data-tirage ${S.teams.length < 2 || lanceVerrou ? 'disabled' : ''} aria-label="Tirage au sort des poules" title="Tirage au sort des poules">${ic('de')} Tirage</button></div>
       ${S.pools ? `<div class="bandeau" style="margin-top:14px">Poules<span class="sp"></span><span class="pill">${S.pools.length}</span></div>
-        <div class="pools">${S.pools.map((p, pi) => `<div class="pool"><h5>Poule ${LETTRES[pi]}</h5>${p.map(id => `<div class="pt ${conflits.has(id) ? 'conf' : ''}"><span>${esc(nomEq(id))}</span><small>${esc(T(id)?.ly)}</small></div>`).join('')}</div>`).join('')}</div>
+        <div class="pools">${S.pools.map((p, pi) => { const mod = poulesModifiables(); return `<div class="pool" data-pool="${pi}"><h5 ${mod ? `data-poolh="${pi}" role="button"` : ''}>Poule ${LETTRES[pi]}</h5>${p.map(id => `<div class="pt ${conflits.has(id) ? 'conf' : ''} ${mod ? 'mv' : ''} ${selPt === id ? 'sel' : ''}" ${mod ? `data-pt="${id}"` : ''}>${mod ? `<span class="sgrip" aria-label="Déplacer" title="Déplacer">${ic('grip')}</span>` : ''}<span class="ptn">${esc(nomEq(id))}</span><small>${esc(T(id)?.ly)}</small></div>`).join('')}</div>`; }).join('')}</div>
         ${S.started ? '' : `<div class="barre" style="justify-content:flex-end"><button class="btn gros" data-lancer aria-label="Lancer le tournoi" title="Lancer le tournoi">${ic('play')} Lancer</button></div>`}` : ''}
     </div></div>`;
 }
@@ -966,31 +1144,57 @@ function fenetre(html, petite) {
 function fermer() { const v = $('#voile'); if (v) v.remove(); }
 const btnFermer = `<button class="btn blanc" data-fermer aria-label="Fermer" title="Fermer">${ic('x')}</button>`;
 
+const HR = 52; // hauteur d'un cran de la molette
 function saisirScore(mid, i, retour) {
-  const m = M(mid), r = resultat(m), pts = S.set.pts;
-  let va = m.sc[i] ? m.sc[i][0] : null, vb = m.sc[i] ? m.sc[i][1] : null;
-  const valide = () => va !== null && vb !== null && ((va === pts && vb < pts) || (vb === pts && va < pts));
-  const pad = (s, v) => Array.from({ length: pts + 1 }, (_, k) => `<button class="${k === pts ? 'max' : ''} ${v === k ? 'on' : ''}" data-v="${k}" data-s="${s}" aria-label="${k}" title="${k}">${k}</button>`).join('');
-  const dessine = () => {
-    const v = fenetre(`<div class="fh"><span class="disc" title="${DISC_NOM[i]}">${DISC[i]}</span><span class="t">${DISC_NOM[i]}<small>${libelle(m)} · #${m.no}</small></span>${btnFermer}</div>
-      <div class="sc2">
-        <div class="side ${va === pts ? 'gagne' : ''}"><div class="snm">${esc(nomEq(r.A))}</div><div class="big">${va ?? '–'}</div><div class="pad">${pad('a', va)}</div></div>
-        <div class="side ${vb === pts ? 'gagne' : ''}"><div class="snm">${esc(nomEq(r.B))}</div><div class="big">${vb ?? '–'}</div><div class="pad">${pad('b', vb)}</div></div>
-      </div>
-      <div class="ff">${m.sc[i] ? `<button class="btn rouge" data-effacer aria-label="Effacer ce score" title="Effacer ce score">${ic('poubelle')}</button>` : '<span></span>'}
-      <button class="btn vert gros" data-valider ${valide() ? '' : 'disabled'} aria-label="Valider" title="Valider">${ic('ok')}</button></div>`);
-    v.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
-      const k = +b.dataset.v;
-      if (b.dataset.s === 'a') { va = k; if (k === pts && vb === pts) vb = null; }
-      else { vb = k; if (k === pts && va === pts) va = null; }
-      dessine();
-    });
-    v.querySelector('[data-valider]').onclick = () => { m.sc[i] = [va, vb]; fermer(); apresSaisie(m); if (retour) editerRencontre(mid); };
-    const ef = v.querySelector('[data-effacer]');
-    if (ef) ef.onclick = () => { m.sc[i] = null; fermer(); apresSaisie(m); if (retour) editerRencontre(mid); };
-    v.querySelector('[data-fermer]').onclick = () => { fermer(); if (retour) editerRencontre(mid); };
+  const m = M(mid), r = resultat(m), pts = ptsDe(m), avant = r.done;
+  let va = m.sc[i] ? m.sc[i][0] : 0, vb = m.sc[i] ? m.sc[i][1] : 0;
+  const valide = () => (va === pts && vb < pts) || (vb === pts && va < pts);
+  const crans = Array.from({ length: pts + 1 }, (_, k) => `<div class="ri ${k % 5 === 0 ? 'g5' : ''} ${k === pts ? 'max' : ''}" data-k="${k}"><i></i><span>${k}</span><i></i></div>`).join('');
+  const cote = (s, nom, val) => `<div class="side" id="s${s}"><div class="snm">${esc(nom)}</div><div class="big" id="b${s}">${val}</div>
+    <div class="rouew"><div class="bande"></div><div class="roue" data-s="${s}" tabindex="0" aria-label="Points ${esc(nom)}"><div class="esp"></div>${crans}<div class="esp"></div></div></div></div>`;
+  const dejaFF = m.mff && m.mff[i];
+  const v = fenetre(`<div class="fh"><span class="disc" title="${DISC_NOM[i]}">${DISC[i]}</span><span class="t">${DISC_NOM[i]}<small>${libelle(m)} · #${m.no} · ${pts} pts</small></span>${btnFermer}</div>
+    <div class="sc2">${cote('a', nomEq(r.A), va)}${cote('b', nomEq(r.B), vb)}</div>
+    <div class="ff" id="pied">
+      <span style="display:flex;gap:8px">${m.sc[i] || dejaFF ? `<button class="btn rouge" data-effacer aria-label="Effacer ce match" title="Effacer ce match">${ic('poubelle')}</button>` : ''}
+      <button class="btn blanc" data-ffm aria-label="Forfait sur ce match" title="Forfait sur ce match">${ic('drapeau')}</button></span>
+      <button class="btn vert gros" data-valider aria-label="Valider" title="Valider">${ic('ok')}</button></div>`);
+  const maj = () => {
+    v.querySelector('#ba').textContent = va; v.querySelector('#bb').textContent = vb;
+    v.querySelector('#sa').classList.toggle('gagne', va === pts && vb < pts);
+    v.querySelector('#sb').classList.toggle('gagne', vb === pts && va < pts);
+    v.querySelector('[data-valider]').disabled = !valide();
+    v.querySelectorAll('.roue').forEach(ro => { const val = ro.dataset.s === 'a' ? va : vb; ro.querySelectorAll('.ri').forEach(x => x.classList.toggle('on', +x.dataset.k === val)); });
   };
-  dessine();
+  v.querySelectorAll('.roue').forEach(ro => {
+    const s = ro.dataset.s;
+    requestAnimationFrame(() => { ro.scrollTop = (s === 'a' ? va : vb) * HR; });
+    let t;
+    ro.addEventListener('scroll', () => {
+      const k = Math.max(0, Math.min(pts, Math.round(ro.scrollTop / HR)));
+      if (s === 'a') va = k; else vb = k;
+      maj();
+      clearTimeout(t); t = setTimeout(() => { if (Math.abs(ro.scrollTop - k * HR) > 1) ro.scrollTo({ top: k * HR, behavior: 'smooth' }); }, 120);
+    }, { passive: true });
+    ro.querySelectorAll('.ri').forEach(x => x.onclick = () => ro.scrollTo({ top: +x.dataset.k * HR, behavior: 'smooth' }));
+    ro.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); ro.scrollTo({ top: Math.max(0, Math.min(pts, Math.round(ro.scrollTop / HR) + d)) * HR, behavior: 'smooth' }); }
+    });
+  });
+  maj();
+  const fin = () => { fermer(); apresSaisie(m, avant, retour); };
+  v.querySelector('[data-valider]').onclick = () => { m.sc[i] = [va, vb]; if (m.mff) m.mff[i] = null; fin(); };
+  const ef = v.querySelector('[data-effacer]');
+  if (ef) ef.onclick = () => { m.sc[i] = null; if (m.mff) m.mff[i] = null; fin(); };
+  v.querySelector('[data-ffm]').onclick = () => {
+    v.querySelector('#pied').innerHTML = `<div class="choix" style="flex:1">${['a', 'b'].map(x => `<button class="btn rouge" data-qui="${x}">${ic('drapeau')} ${esc(nomEq(x === 'a' ? r.A : r.B))}</button>`).join('')}</div>`;
+    v.querySelectorAll('[data-qui]').forEach(b => b.onclick = () => {
+      if (!m.mff) m.mff = [null, null, null, null, null];
+      m.mff[i] = b.dataset.qui; m.sc[i] = null; fin();
+    });
+  };
+  v.querySelector('[data-fermer]').onclick = () => { fermer(); if (retour) editerRencontre(mid); };
 }
 function editerRencontre(mid) {
   const m = M(mid), r = resultat(m);
@@ -998,20 +1202,20 @@ function editerRencontre(mid) {
   const c = r.c;
   const v = fenetre(`<div class="fh"><span class="t">${esc(nomEq(r.A))} – ${esc(nomEq(r.B))}<small>${libelle(m)} · #${m.no}${m.court !== null && !r.done ? ' · T' + (m.court + 1) : ''}</small></span>${btnFermer}</div>
     ${m.ff ? `<div class="carte" style="text-align:center;font-weight:800;font-size:18px;background:var(--fond)">${ic('drapeau')} Forfait : ${esc(nomEq(m.ff === 'a' ? r.A : r.B))}</div>` :
-      DISC.map((d, k) => `<div class="erow"><span class="d" title="${DISC_NOM[k]}">${d}</span><button class="${c.pa[k] !== null ? 'ok' : ''}" data-k="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}">${c.pa[k] !== null ? c.pa[k] + ' – ' + c.pb[k] : '—'}</button></div>`).join('')}
+      DISC.map((d, k) => { const fm = m.mff && m.mff[k]; return `<div class="erow"><span class="d" title="${DISC_NOM[k]}">${d}</span><button class="${c.pa[k] !== null ? 'ok' : ''}" data-k="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}">${c.pa[k] !== null ? c.pa[k] + ' – ' + c.pb[k] : '—'}${fm ? ` <small class="ffm">${ic('drapeau')} ${esc(nomEq(fm === 'a' ? r.A : r.B))}</small>` : ''}</button></div>`; }).join('')}
     <div class="erow"><span class="d">Total</span><b style="font-size:22px;text-align:center">${c.ta} – ${c.tb} <small style="color:var(--gris)">(${c.ma} – ${c.mb} matchs)</small></b></div>
     <div class="ff">${m.ff ? `<button class="btn blanc" data-annulff aria-label="Annuler le forfait" title="Annuler le forfait">${ic('retour')} ${ic('drapeau')}</button>` : `<button class="btn blanc" data-ff aria-label="Forfait" title="Forfait">${ic('drapeau')}</button>`}</div>`);
   v.querySelector('[data-fermer]').onclick = fermer;
   v.querySelectorAll('[data-k]').forEach(b => b.onclick = () => saisirScore(mid, +b.dataset.k, true));
   const f = v.querySelector('[data-ff]'); if (f) f.onclick = () => forfait(mid, true);
-  const a = v.querySelector('[data-annulff]'); if (a) a.onclick = () => { m.ff = null; m.t1 = null; fermer(); CACHE = new Map(); change(); };
+  const a = v.querySelector('[data-annulff]'); if (a) a.onclick = () => { m.ff = null; m.t1 = null; fermer(); CACHE = new Map(); change(); editerRencontre(mid); };
 }
 function forfait(mid, retour) {
-  const m = M(mid), r = resultat(m);
+  const m = M(mid), r = resultat(m), avant = r.done;
   const v = fenetre(`<div class="fh">${ic('drapeau')}<span class="t">Forfait<small>${libelle(m)} · #${m.no}</small></span>${btnFermer}</div>
     <div class="choix"><button class="btn rouge" data-qui="a">${esc(nomEq(r.A))}</button><button class="btn rouge" data-qui="b">${esc(nomEq(r.B))}</button></div>`, true);
   v.querySelector('[data-fermer]').onclick = () => { fermer(); if (retour) editerRencontre(mid); };
-  v.querySelectorAll('[data-qui]').forEach(b => b.onclick = () => { m.ff = b.dataset.qui; fermer(); apresSaisie(m); });
+  v.querySelectorAll('[data-qui]').forEach(b => b.onclick = () => { m.ff = b.dataset.qui; fermer(); apresSaisie(m, avant, false); });
 }
 function demanderCode(ok) {
   if (deverrouille) return ok();
@@ -1048,15 +1252,16 @@ function renommer(id) {
 }
 function aide() {
   const l = [
-    ['reglages', '<b>Préparation</b> (code, 0000 au départ) : terrains, points par match, sortants par poule, équipes et lycées, tirage au sort, puis Lancer.'],
-    ['de', '<b>Tirage</b> : poules de 3 (4 si besoin), en évitant deux équipes du même lycée dans une poule.'],
+    ['reglages', '<b>Préparation</b> (code, 0000 au départ) : terrains, points en poules et en tableau (7, 11 ou 15), sortants par poule, arbitrage, équipes, lycées et arbitres, tirage au sort, puis Lancer.'],
+    ['de', '<b>Tirage</b> : poules de 3 (4 si besoin), en évitant deux équipes du même lycée dans une poule. Pour corriger : glisser une équipe ' + ic('grip') + ' sur une autre (échange) ou sur une autre poule (déplacement), ou toucher l\'équipe puis l\'autre équipe ou le titre de la poule. Possible tant qu\'aucune rencontre de poule n\'a commencé.'],
+    ['sifflet', '<b>Arbitres</b> : prénoms des arbitres de chaque équipe dans Préparation. Quand une rencontre arrive sur un terrain, un arbitre d\'une équipe qui ne joue pas est proposé (le moins sollicité). Toucher la ligne ' + ic('sifflet') + ' pour en changer ou passer en auto-arbitrage.'],
     ['grip', '<b>File d\'attente</b> : glisser une rencontre sur un terrain libre, ou la toucher puis toucher le terrain. Les équipes qui attendent depuis le plus longtemps sont en tête.'],
-    ['volant', '<b>Score</b> : toucher SH, SD, DH, DD ou DMx sur le terrain. Changement de ½ terrain à mi-parcours. Après le DMx, le terrain se libère.'],
+    ['volant', '<b>Score</b> : toucher SH, SD, DH, DD ou DMx sur le terrain, puis tourner les deux molettes. ' + ic('drapeau') + ' dans la saisie = forfait sur ce seul match. Après le DMx, rappel du score puis le terrain se libère.'],
     ['drapeau', '<b>Forfait</b> : rencontre perdue 5 matchs à 0. ' + ic('retour') + ' remet la rencontre en attente.'],
     ['classement', '<b>Poules</b> : victoire = plus de points sur la rencontre, puis plus de matchs gagnés. Égalité à 2 : rencontre particulière. À 3 et plus : point average, match average, puis point average DMx, DD, DH, SD, SH. Toucher une rencontre pour corriger.'],
     ['coupe', '<b>Tableau final</b> : à la fin des poules. Les sortants de chaque poule forment le tableau principal, toutes les autres équipes le tableau repêchage. Le mieux classé rencontre un moins bien classé d\'une autre poule ; deux équipes d\'une même poule sont séparées (haut / bas du tableau). Matchs de classement pour toutes les places.'],
     ['grip', '<b>Modifier le tableau</b> : glisser une équipe sur une autre pour les échanger (ou toucher ' + ic('grip') + ' puis une autre équipe), tant qu\'aucune rencontre du tableau n\'a commencé.'],
-    ['projo', '<b>Projection</b> : les pages Poules et Tableau final tiennent en entier sur l\'écran.'],
+    ['projo', '<b>Affichage</b> : Poules et Tableau final tiennent toujours en entier sur l\'écran. Le mode projection agrandit encore et masque les détails.'],
     ['print', '<b>Imprimer</b> : résultats complets ou palmarès, sur papier ou en PDF.']
   ];
   const v = fenetre(`<div class="fh"><span class="t">BadUNSS · aide</span>${btnFermer}</div><div class="aide">${l.map(([i, t]) => `<div>${ic(i)}<span>${t}</span></div>`).join('')}</div>`);
@@ -1071,7 +1276,7 @@ function toast(t) {
 /* ---------- impression ---------- */
 function imprimer() {
   const d = new Date().toLocaleDateString('fr-FR');
-  let h = `<h1>BadUNSS · Tournoi de badminton</h1><div>${d} · ${S.teams.length} équipes · ${S.pools ? S.pools.length : 0} poules · rencontres en 5 matchs de ${S.set.pts} points</div>`;
+  let h = `<h1>BadUNSS · Tournoi de badminton</h1><div>${d} · ${S.teams.length} équipes · ${S.pools ? S.pools.length : 0} poules · rencontres en 5 matchs · poules en ${S.set.ptsP} points · tableau en ${S.set.ptsT} points</div>`;
   if (S.final) {
     const cg = classementGeneral();
     h += `<h2>Classement général</h2><table><tr><th>Place</th><th>Équipe</th><th>Lycée</th></tr>${cg.map((id, k) => `<tr><td>${k + 1}</td><td>${id ? esc(nomEq(id)) : '—'}</td><td>${id ? esc(T(id)?.ly) : ''}</td></tr>`).join('')}</table>`;
@@ -1154,7 +1359,7 @@ setInterval(majChronos, 1000);
 document.addEventListener('click', e => {
   if (glisse) return;
   if (e.target.closest('.sgrip')) return;
-  const t = e.target.closest('button,[data-court],[data-renommer]');
+  const t = e.target.closest('button,[data-court],[data-renommer],[data-poolh]');
   if (!t) return;
   const d = t.dataset;
   if (d.onglet) { onglet = d.onglet; selQ = null; selSlot = null; rendre(); window.scrollTo(0, 0); return; }
@@ -1171,11 +1376,19 @@ document.addEventListener('click', e => {
     if (q) placerSurTerrain(q.m.id, +d.court);
     return;
   }
+  if (d.arb) return choisirArbitre(d.arb);
+  if (d.poolh !== undefined) { if (selPt) deplacerEquipe(selPt, { type: 'pool', pi: +d.poolh }); return; }
+  if (d.ptsset) {
+    if (d.ptsset === 'ptsP' && pouleCommencee()) return;
+    if (d.ptsset === 'ptsT' && tableauCommence()) return;
+    S.set[d.ptsset] = +d.n; change(); return;
+  }
+  if (d.arbmode) { S.set.arbMode = d.arbmode; change(); return; }
   if ('palmares' in d) return palmares();
   if ('generer' in d) { genererFinal(); change(); return; }
   if ('regenerer' in d) return demanderCode(() => confirmer('Refaire le tableau final ?', () => { genererFinal(); change(); }));
   if (d.pas) {
-    const k = d.pas, lim = { courts: [1, 16], pts: [5, 21], out: [1, maxSortants()] }[k];
+    const k = d.pas, lim = { courts: [1, 16], out: [1, maxSortants()] }[k];
     if (k === 'out') S.set.out = sortantsEff();
     S.set[k] = Math.min(lim[1], Math.max(lim[0], S.set[k] + +d.d));
     if (k === 'courts') S.meetings.forEach(m => { if (m.court !== null && m.court >= S.set.courts && !resultat(m).done) { m.court = null; m.t0 = null; } });
@@ -1201,6 +1414,7 @@ document.addEventListener('change', e => {
   if (t.id === 'fichier' && t.files[0]) return restaurer(t.files[0]);
   if (t.id === 'code') { const v = t.value.replace(/\D/g, '').slice(0, 4); if (v.length === 4) { S.set.code = v; enregistrer(); toast('✓'); } else t.value = S.set.code; return; }
   if (t.dataset.nom) { const x = T(t.dataset.nom); x.name = t.value.trim() || x.name; t.value = x.name; enregistrer(); return; }
+  if (t.dataset.arbt) { const x = T(t.dataset.arbt); x.arb = t.value.trim(); enregistrer(); return; }
   if (t.dataset.ly) { const x = T(t.dataset.ly); x.ly = t.value.trim(); if (S.pools) { S.pools = null; change(); } else enregistrer(); return; }
 });
 function ouvrirPrep() { demanderCode(() => { onglet = 'prep'; rendre(); window.scrollTo(0, 0); }); }
@@ -1215,6 +1429,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); })
 let drag = null, glisse = false;
 document.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
+  const ptc = e.target.closest('.pt[data-pt]');
+  if (ptc) {
+    const grip = !!e.target.closest('.sgrip');
+    drag = { pt: true, card: ptc, id: ptc.dataset.pt, x: e.clientX, y: e.clientY, grip, souris: e.pointerType === 'mouse', on: false, busy: false, pid: e.pointerId };
+    if (grip) e.preventDefault();
+    return;
+  }
   const ligne = e.target.closest('.fr[data-slot]');
   if (ligne) {
     const grip = !!e.target.closest('.sgrip');
@@ -1234,7 +1455,8 @@ document.addEventListener('pointermove', e => {
   if (!drag.on) {
     if (drag.busy) return;
     const colonne = window.matchMedia('(max-width:900px),(orientation:portrait)').matches;
-    const ok = drag.slot ? Math.hypot(dx, dy) > 6 : colonne ? (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) : (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy));
+    if (drag.pt && !drag.grip && !drag.souris) return;
+    const ok = drag.slot || drag.pt ? Math.hypot(dx, dy) > 6 : colonne ? (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) : (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy));
     if ((drag.grip && Math.hypot(dx, dy) > 6) || ok) {
       drag.on = true; glisse = true;
       const r = drag.card.getBoundingClientRect();
@@ -1242,7 +1464,7 @@ document.addEventListener('pointermove', e => {
       drag.g = drag.card.cloneNode(true); drag.g.classList.add('ghost'); drag.g.style.width = r.width + 'px';
       document.body.appendChild(drag.g);
       try { drag.card.setPointerCapture(e.pointerId); } catch (_) { }
-      if (drag.slot) document.body.classList.add('cible-slot');
+      if (drag.slot || drag.pt) document.body.classList.add('cible-slot');
       else document.querySelectorAll('.court.free').forEach(c => c.classList.add('cible'));
     } else return;
   }
@@ -1261,6 +1483,14 @@ document.addEventListener('pointermove', e => {
 function survol(x, y) {
   const sous = document.elementFromPoint(x, y);
   let c;
+  if (drag.pt) {
+    const e1 = sous && sous.closest('.pt[data-pt]'), e2 = sous && sous.closest('.pool[data-pool]');
+    c = e1 && e1.dataset.pt !== drag.id ? e1 : (!e1 ? e2 : null);
+    document.querySelectorAll('.pt.over,.pool.over').forEach(x => x !== c && x.classList.remove('over'));
+    if (c) c.classList.add('over');
+    drag.cible = !c ? null : c.dataset.pt ? { type: 'pt', id: c.dataset.pt } : { type: 'pool', pi: +c.dataset.pool };
+    return;
+  }
   if (drag.slot) {
     c = sous && sous.closest('.fr[data-slot]');
     if (c && (c.dataset.k !== drag.k || +c.dataset.s === drag.s)) c = null;
@@ -1281,11 +1511,16 @@ function finDrag(e, annule) {
   if (d.on) {
     d.g.remove();
     document.body.classList.remove('cible-slot');
-    document.querySelectorAll('.court,.fr').forEach(c => c.classList.remove('over', 'cible'));
+    document.querySelectorAll('.court,.fr,.pt,.pool').forEach(c => c.classList.remove('over', 'cible'));
     if (!annule && d.cible !== null && d.cible !== undefined) {
-      if (d.slot) echanger(d.k, d.s, d.cible); else placerSurTerrain(d.id, d.cible);
+      if (d.pt) deplacerEquipe(d.id, d.cible);
+      else if (d.slot) echanger(d.k, d.s, d.cible); else placerSurTerrain(d.id, d.cible);
     }
     setTimeout(() => glisse = false, 50);
+  } else if (d.pt) {
+    if (annule) return;
+    if (selPt && selPt !== d.id) deplacerEquipe(selPt, { type: 'pt', id: d.id });
+    else { selPt = selPt === d.id ? null : d.id; rendre(); }
   } else if (d.slot) {
     if (annule || !d.grip) return;
     if (selSlot && selSlot.k === d.k && selSlot.s !== d.s) echanger(d.k, selSlot.s, d.s);
