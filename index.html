@@ -327,12 +327,12 @@ body.proj .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.4.2</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.4.3</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.4.2';
+const VERSION = '1.4.3';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -622,11 +622,24 @@ function renumeroter() {
     .forEach((m, k) => m.no = np + k + 1);
 }
 const modifiable = kind => S.final && S.final.slots && !S.meetings.some(m => m.kind === kind && (m.court !== null || m.ff || m.sc.some(x => x)));
+// Une place du tableau peut changer d'équipe tant que la rencontre de cette équipe n'a pas commencé
+const commencee = m => m.court !== null || !!m.ff || m.sc.some(x => x);
+const estPlace = (r, i) => r && !r.m && r.s === i;
+function placeLibre(kind, i) {
+  if (!S.final || !S.final.slots || !S.final.slots[kind] || S.final.slots[kind][i]?.bye) return false;
+  return S.meetings.filter(m => m.kind === kind && (estPlace(m.a, i) || estPlace(m.b, i))).every(m => !commencee(m));
+}
 function echanger(kind, i, j) {
-  if (i === j || !modifiable(kind)) return;
+  if (i === j || !placeLibre(kind, i) || !placeLibre(kind, j)) return;
   const sl = S.final.slots[kind];
   [sl[i], sl[j]] = [sl[j], sl[i]];
-  construire(kind); renumeroter(); selSlot = null; change();
+  // on remplace l'équipe dans les rencontres déjà créées, sans toucher aux rencontres commencées
+  const ref = k => Object.assign({}, sl[k], { s: k });
+  S.meetings.filter(m => m.kind === kind).forEach(m => {
+    ['a', 'b'].forEach(c => { if (estPlace(m[c], i)) m[c] = ref(i); else if (estPlace(m[c], j)) m[c] = ref(j); });
+  });
+  (S.final[kind === 'tab' ? 'plP' : 'plC'] || []).forEach(p => { if (estPlace(p.ref, i)) p.ref = ref(i); else if (estPlace(p.ref, j)) p.ref = ref(j); });
+  selSlot = null; change();
 }
 // Sortants par poule : au moins 1, et toujours au moins une équipe par poule pour le repêchage
 const maxSortants = () => S.pools && S.pools.length ? Math.max(1, Math.min(4, Math.min(...S.pools.map(p => p.length)) - 1)) : 4;
@@ -830,9 +843,8 @@ function vide(icone) { return `<div class="vide carte">${ic(icone)}<div style="m
 function carteFinale(m) {
   const r = resultat(m), a = nomRef(m.a), b = nomRef(m.b);
   const jeu = m.court !== null && !r.done;
-  const edit = m.kind !== 'barrage' && modifiable(m.kind);
   const ligne = (x, ref, tot, gagne) => {
-    const glis = edit && ref.s !== undefined;
+    const glis = !proj && m.kind !== 'barrage' && !commencee(m) && ref.s !== undefined && !ref.m && placeLibre(m.kind, ref.s);
     const sel = glis && selSlot && selSlot.k === m.kind && selSlot.s === ref.s;
     return `<div class="fr ${x.ph ? 'ph' : ''} ${gagne ? 'wn' : ''} ${glis ? 'slot' : ''} ${sel ? 'sel' : ''}" ${glis ? `data-slot data-k="${m.kind}" data-s="${ref.s}"` : ''}>${glis ? `<span class="sgrip" aria-label="Déplacer" title="Déplacer">${ic('grip')}</span>` : ''}<span class="fn">${esc(x.txt)}</span><b>${tot ?? ''}</b></div>`;
   };
