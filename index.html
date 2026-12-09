@@ -208,10 +208,13 @@ input[type=text]:focus{outline:none;border-color:var(--bleu)}
 .hbtn.on{background:rgba(255,255,255,.25);box-shadow:inset 0 -4px 0 #fff}
 /* ---- molette graduée ---- */
 .rouew{position:relative;margin-top:6px;--vis:5}
-.roue{height:calc(52px * var(--vis));overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);outline:none;overscroll-behavior:contain;touch-action:pan-y}
+.roue{height:calc(52px * var(--vis));overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);outline:none;touch-action:none}
+.roue:active{cursor:grabbing}
+.roue:focus-visible{box-shadow:0 0 0 3px rgba(32,77,185,.35);border-radius:10px}
+.rl{will-change:transform}
 .roue::-webkit-scrollbar{display:none}
 .roue .esp{height:calc((52px * var(--vis) - 52px) / 2)}
-.ri{height:52px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;font-weight:700;color:var(--gris);cursor:pointer;font-variant-numeric:tabular-nums}
+.ri{height:52px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;font-weight:700;color:var(--gris);cursor:pointer;font-variant-numeric:tabular-nums}
 .ri span{min-width:2em;text-align:center}
 .ri i{display:block;height:2px;width:14px;background:#b9c6d2;border-radius:2px}
 .ri.g5 i{width:28px;height:3px;background:#8fa1b3}
@@ -398,12 +401,12 @@ body.fit .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.5.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.5.1</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.5.0';
+const VERSION = '1.5.1';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -471,15 +474,35 @@ function charger() {
   return neuf();
 }
 let S = charger();
+// L'onglet ouvert et le déverrouillage (code) sont retrouvés après un rechargement de la page
 let onglet = 'terrains';
 let deverrouille = false;
+try {
+  const ui = JSON.parse(localStorage.getItem(CLE + '-ui') || '{}');
+  if (['terrains', 'classement', 'tableau', 'equipes', 'prep'].includes(ui.onglet)) onglet = ui.onglet;
+  deverrouille = sessionStorage.getItem(CLE + '-code') === '1';
+} catch (e) { }
+if (onglet === 'prep' && !deverrouille) onglet = 'terrains';
 let selQ = null;
 let selSlot = null;
 let selPt = null;
 let proj = false;
 try { proj = localStorage.getItem(CLE + '-proj') === '1'; } catch (e) { }
 let CACHE = new Map();
-function enregistrer() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { } }
+let alerteStockage = false;
+function enregistrer() {
+  try { localStorage.setItem(CLE, JSON.stringify(S)); }
+  catch (e) { if (!alerteStockage) { alerteStockage = true; toast('Enregistrement impossible sur cet appareil : sauvegarde dans un fichier (roue dentée)'); } }
+}
+function memoUI() { try { localStorage.setItem(CLE + '-ui', JSON.stringify({ onglet })); if (deverrouille) sessionStorage.setItem(CLE + '-code', '1'); } catch (e) { } }
+// demande au navigateur de ne jamais effacer les données de l'appli
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+window.addEventListener('pagehide', memoUI);
+// Appli ouverte deux fois (appli installée + onglet) : chaque fenêtre reprend les dernières données de l'autre
+window.addEventListener('storage', e => {
+  if (e.key !== CLE || !e.newValue) return;
+  try { const d = JSON.parse(e.newValue); if (d && d.v === 1) { S = migrer(d); CACHE = new Map(); if (!document.querySelector('#voile')) rendre(); } } catch (_) { }
+});
 function change() { CACHE = new Map(); enregistrer(); rendre(); }
 
 const T = id => S.teams.find(t => t.id === id);
@@ -889,6 +912,7 @@ function rendre() {
   document.body.classList.toggle('fit', ajustable());
   $('#bProj').classList.toggle('on', proj);
   $('#main').innerHTML = `<div id="vue">${f()}</div>`;
+  memoUI();
   majChronos();
   ajuster();
 }
@@ -905,7 +929,8 @@ function ajuster() {
   let f = proj ? 24 : 18;
   const min = proj ? 10 : 8;
   main.style.fontSize = f + 'px';
-  while (f > min && (vue.offsetHeight > dispoH || vue.scrollWidth > dispoL + 1)) { f -= 0.5; main.style.fontSize = f + 'px'; }
+  const deborde = () => vue.offsetHeight > dispoH || document.documentElement.scrollHeight > window.innerHeight || vue.scrollWidth > dispoL + 1;
+  while (f > min && deborde()) { f -= 0.5; main.style.fontSize = f + 'px'; }
 }
 window.addEventListener('resize', () => requestAnimationFrame(ajuster));
 
@@ -942,7 +967,7 @@ function vueTerrains() {
   }
   let file;
   if (!S.started) {
-    file = `<div class="vide"><button class="btn gros" data-ouvrir-prep aria-label="Préparer le tournoi" title="Préparer le tournoi">${ic('reglages')} Préparer</button></div>`;
+    file = `<div class="vide">${S.teams.length ? `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px"><span class="pill" style="background:var(--g2)">${ic('equipes')} ${S.teams.length}</span>${S.pools ? `<span class="pill" style="background:var(--g2)">${ic('classement')} ${S.pools.length}</span>` : ''}</div>` : ''}<button class="btn gros" data-ouvrir-prep aria-label="Préparer le tournoi" title="Préparer le tournoi">${ic('reglages')} Préparer</button></div>`;
   } else {
     const q = fileAttente();
     if (!q.length) {
@@ -1145,13 +1170,68 @@ function fermer() { const v = $('#voile'); if (v) v.remove(); }
 const btnFermer = `<button class="btn blanc" data-fermer aria-label="Fermer" title="Fermer">${ic('x')}</button>`;
 
 const HR = 52; // hauteur d'un cran de la molette
+// Molette graduée : on la fait tourner au doigt ou à la souris (glisser), à la roulette ou avec les flèches du clavier
+function molette(ro, val, max, auChangement) {
+  const rl = ro.querySelector('.rl');
+  let pos = val, cur = val, appui = null, cumul = 0;
+  const borne = (x, a, b) => Math.max(a, Math.min(b, x));
+  const rendu = anim => {
+    rl.style.transition = anim ? 'transform .22s cubic-bezier(.2,.8,.3,1)' : 'none';
+    rl.style.transform = `translateY(${-pos * HR}px)`;
+    const k = borne(Math.round(pos), 0, max);
+    ro.setAttribute('aria-valuenow', k);
+    if (k !== cur) { cur = k; auChangement(k); }
+  };
+  const aller = k => { pos = borne(k, 0, max); rendu(true); };
+  ro.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.preventDefault(); ro.focus({ preventScroll: true });
+    try { ro.setPointerCapture(e.pointerId); } catch (_) { }
+    appui = { id: e.pointerId, y0: e.clientY, p0: pos, bouge: false, pts: [[e.clientY, performance.now()]] };
+  });
+  ro.addEventListener('pointermove', e => {
+    if (!appui || e.pointerId !== appui.id) return;
+    const dy = e.clientY - appui.y0;
+    if (Math.abs(dy) > 4) appui.bouge = true;
+    pos = borne(appui.p0 - dy / HR, -0.45, max + 0.45);
+    appui.pts.push([e.clientY, performance.now()]); if (appui.pts.length > 6) appui.pts.shift();
+    rendu(false);
+  });
+  const lacher = e => {
+    if (!appui || e.pointerId !== appui.id) return;
+    const a = appui; appui = null;
+    if (!a.bouge) {
+      const sous = document.elementFromPoint(e.clientX, e.clientY);
+      const it = sous && sous.closest('.ri');
+      return aller(it ? +it.dataset.k : Math.round(pos));
+    }
+    const [y1, t1] = a.pts[0], [y2, t2] = a.pts[a.pts.length - 1];
+    // élan seulement si le doigt bougeait encore au moment de lâcher
+    const vit = t2 > t1 && performance.now() - t2 < 80 ? (y2 - y1) / (t2 - t1) : 0; // px par ms
+    aller(Math.round(pos - vit * 160 / HR));
+  };
+  ro.addEventListener('pointerup', lacher);
+  ro.addEventListener('pointercancel', lacher);
+  ro.addEventListener('wheel', e => {
+    e.preventDefault();
+    cumul += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    if (Math.abs(cumul) >= 30) { aller(Math.round(pos) + Math.sign(cumul)); cumul = 0; }
+  }, { passive: false });
+  ro.addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+    if (d) { e.preventDefault(); aller(Math.round(pos) + d); }
+    if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    if (e.key === 'End') { e.preventDefault(); aller(max); }
+  });
+  rendu(false);
+}
 function saisirScore(mid, i, retour) {
   const m = M(mid), r = resultat(m), pts = ptsDe(m), avant = r.done;
   let va = m.sc[i] ? m.sc[i][0] : 0, vb = m.sc[i] ? m.sc[i][1] : 0;
   const valide = () => (va === pts && vb < pts) || (vb === pts && va < pts);
   const crans = Array.from({ length: pts + 1 }, (_, k) => `<div class="ri ${k % 5 === 0 ? 'g5' : ''} ${k === pts ? 'max' : ''}" data-k="${k}"><i></i><span>${k}</span><i></i></div>`).join('');
   const cote = (s, nom, val) => `<div class="side" id="s${s}"><div class="snm">${esc(nom)}</div><div class="big" id="b${s}">${val}</div>
-    <div class="rouew"><div class="bande"></div><div class="roue" data-s="${s}" tabindex="0" aria-label="Points ${esc(nom)}"><div class="esp"></div>${crans}<div class="esp"></div></div></div></div>`;
+    <div class="rouew"><div class="bande"></div><div class="roue" data-s="${s}" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="${pts}" aria-label="Points ${esc(nom)}"><div class="rl"><div class="esp"></div>${crans}<div class="esp"></div></div></div></div></div>`;
   const dejaFF = m.mff && m.mff[i];
   const v = fenetre(`<div class="fh"><span class="disc" title="${DISC_NOM[i]}">${DISC[i]}</span><span class="t">${DISC_NOM[i]}<small>${libelle(m)} · #${m.no} · ${pts} pts</small></span>${btnFermer}</div>
     <div class="sc2">${cote('a', nomEq(r.A), va)}${cote('b', nomEq(r.B), vb)}</div>
@@ -1168,19 +1248,7 @@ function saisirScore(mid, i, retour) {
   };
   v.querySelectorAll('.roue').forEach(ro => {
     const s = ro.dataset.s;
-    requestAnimationFrame(() => { ro.scrollTop = (s === 'a' ? va : vb) * HR; });
-    let t;
-    ro.addEventListener('scroll', () => {
-      const k = Math.max(0, Math.min(pts, Math.round(ro.scrollTop / HR)));
-      if (s === 'a') va = k; else vb = k;
-      maj();
-      clearTimeout(t); t = setTimeout(() => { if (Math.abs(ro.scrollTop - k * HR) > 1) ro.scrollTo({ top: k * HR, behavior: 'smooth' }); }, 120);
-    }, { passive: true });
-    ro.querySelectorAll('.ri').forEach(x => x.onclick = () => ro.scrollTo({ top: +x.dataset.k * HR, behavior: 'smooth' }));
-    ro.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-      if (d) { e.preventDefault(); ro.scrollTo({ top: Math.max(0, Math.min(pts, Math.round(ro.scrollTop / HR) + d)) * HR, behavior: 'smooth' }); }
-    });
+    molette(ro, s === 'a' ? va : vb, pts, k => { if (s === 'a') va = k; else vb = k; maj(); });
   });
   maj();
   const fin = () => { fermer(); apresSaisie(m, avant, retour); };
