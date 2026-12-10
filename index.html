@@ -70,21 +70,21 @@ footer b{color:var(--vert)}
 .ori-p .corps{flex-direction:row;align-items:flex-start}
 .plateau{position:relative;width:100%;aspect-ratio:1420/690;border-radius:8px;overflow:hidden;flex:none}
 .ori-p .plateau{width:auto;height:340px;aspect-ratio:690/1420}
-.plateau svg{position:absolute;inset:0;width:100%;height:100%}
-.plateau .sol{fill:#2f8d5d}
-.plateau .lignes{fill:none;stroke:#fff;stroke-width:9}
+.plateau>svg{position:absolute;inset:0;width:100%;height:100%}
+.plateau .sol{fill:#b8dcf4}
+.plateau .lignes{fill:none;stroke:#fff;stroke-width:11}
 .plateau .filet{stroke:#14243a;stroke-width:12;stroke-dasharray:22 10}
 .plateau .poteau{fill:#14243a}
-.moitie{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);padding:4px;min-width:0}
+.moitie{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--txt);text-shadow:0 0 3px #fff,0 0 2px #fff;padding:4px;min-width:0}
 .ori-l .moitie.a{left:3%;top:0;bottom:0;width:44%}.ori-l .moitie.b{right:3%;top:0;bottom:0;width:44%}
 .ori-p .moitie.a{top:3%;left:0;right:0;height:44%}.ori-p .moitie.b{bottom:3%;left:0;right:0;height:44%}
 .moitie .nm{font-weight:900;font-size:17px;line-height:1.1;overflow-wrap:anywhere}
-.moitie .ly{font-size:12px;opacity:.9}
-.moitie .tot{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
-.moitie .tot small{font-size:13px;font-weight:700}
-.moitie.win .tot{color:#ffe27a}
-.libre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.libre b{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.moitie .ly{font-size:12px;color:var(--gris)}
+.moitie .tot{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--bleu)}
+.moitie .tot small{font-size:13px;font-weight:700;color:var(--gris)}
+.moitie.win .tot{color:var(--vert)}
+.libre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--bleu);font-weight:900;font-size:20px;text-shadow:0 0 3px #fff,0 0 2px #fff}
+.libre b{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.75);color:var(--bleu);display:grid;place-items:center;box-shadow:0 1px 4px rgba(32,77,185,.25)}
 .libre b svg{width:34px;height:34px}
 .ori-p .chips{grid-template-columns:1fr;flex:1;min-width:0}
 .ori-p .chip{min-height:58px}
@@ -95,8 +95,8 @@ footer b{color:var(--vert)}
 .court.free .plus{width:70px;height:70px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:var(--vert)}
 .court.free .plus svg{width:40px;height:40px}
 .court.over,.court.free.cible{background:var(--g2);border-color:var(--vert);border-style:solid}
-.court.free.cible .libre b{animation:pulse 1s infinite;background:rgba(255,255,255,.45)}
-.court.over .plateau .sol{fill:#3fae76}
+.court.free.cible .libre b{animation:pulse 1s infinite;background:#fff}
+.court.over .plateau .sol{fill:#b9e6cd}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .chead{display:flex;align-items:center;gap:8px;font-size:15px}
 .chead .tn{background:var(--bleu);color:#fff;border-radius:8px;padding:3px 9px;font-weight:800}
@@ -451,12 +451,12 @@ body.fit .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.6.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.6.1</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];

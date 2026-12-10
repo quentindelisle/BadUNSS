@@ -1,6 +1,6 @@
 // BadUNSS — service worker (fonctionnement hors ligne)
 // Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'badunss-1.6.0';
+const VERSION = 'badunss-1.6.1';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-48.png'];
 
 self.addEventListener('install', e => {
