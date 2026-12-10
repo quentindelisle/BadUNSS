@@ -56,14 +56,47 @@ footer b{color:var(--vert)}
 /* ---- terrains ---- */
 .tw{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px;align-items:start}
 .tw>*{min-width:0}
-.courts{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
-.court{background:#fff;border-radius:16px;border:3px solid var(--bleu);padding:10px;min-height:230px;display:flex;flex-direction:column;gap:8px;position:relative}
-.court.free{border:3px dashed var(--g1);background:rgba(255,255,255,.6);align-items:center;justify-content:center;cursor:pointer}
+.salle{min-width:0}
+.planbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.btn.mini{min-height:40px;min-width:40px;padding:0 8px;border-radius:10px}
+.btn.mini svg.i{width:22px;height:22px}
+.seg.petit button{min-width:44px;min-height:40px;font-size:17px}
+.courts{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;align-items:start}
+.cell{border:3px dashed var(--ligne);border-radius:16px;min-height:150px;display:grid;place-items:center;color:var(--ligne)}
+.cell.over,.court.edit.over{border-color:var(--vert);background:var(--g2);color:var(--vert)}
+.court.edit{border-style:dashed;border-color:var(--bleu)}
+.cgrip{width:40px;height:40px;display:grid;place-items:center;color:var(--bleu);touch-action:none;cursor:grab;border-radius:10px;background:#e9effc}
+.corps{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ori-p .corps{flex-direction:row;align-items:flex-start}
+.plateau{position:relative;width:100%;aspect-ratio:1420/690;border-radius:8px;overflow:hidden;flex:none}
+.ori-p .plateau{width:auto;height:340px;aspect-ratio:690/1420}
+.plateau svg{position:absolute;inset:0;width:100%;height:100%}
+.plateau .sol{fill:#2f8d5d}
+.plateau .lignes{fill:none;stroke:#fff;stroke-width:9}
+.plateau .filet{stroke:#14243a;stroke-width:12;stroke-dasharray:22 10}
+.plateau .poteau{fill:#14243a}
+.moitie{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);padding:4px;min-width:0}
+.ori-l .moitie.a{left:3%;top:0;bottom:0;width:44%}.ori-l .moitie.b{right:3%;top:0;bottom:0;width:44%}
+.ori-p .moitie.a{top:3%;left:0;right:0;height:44%}.ori-p .moitie.b{bottom:3%;left:0;right:0;height:44%}
+.moitie .nm{font-weight:900;font-size:17px;line-height:1.1;overflow-wrap:anywhere}
+.moitie .ly{font-size:12px;opacity:.9}
+.moitie .tot{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+.moitie .tot small{font-size:13px;font-weight:700}
+.moitie.win .tot{color:#ffe27a}
+.libre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.libre b{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.libre b svg{width:34px;height:34px}
+.ori-p .chips{grid-template-columns:1fr;flex:1;min-width:0}
+.ori-p .chip{min-height:58px}
+.chead .btn.mini{flex:none}
+.court{background:#fff;border-radius:16px;border:3px solid var(--bleu);padding:8px;display:flex;flex-direction:column;gap:8px;position:relative}
+.court.free{border:3px dashed var(--g1);background:rgba(255,255,255,.6);cursor:pointer}
 .court.free .cnum{font-size:22px;font-weight:800;color:var(--vert)}
 .court.free .plus{width:70px;height:70px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:var(--vert)}
 .court.free .plus svg{width:40px;height:40px}
 .court.over,.court.free.cible{background:var(--g2);border-color:var(--vert);border-style:solid}
-.court.free.cible .plus{animation:pulse 1s infinite}
+.court.free.cible .libre b{animation:pulse 1s infinite;background:rgba(255,255,255,.45)}
+.court.over .plateau .sol{fill:#3fae76}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .chead{display:flex;align-items:center;gap:8px;font-size:15px}
 .chead .tn{background:var(--bleu);color:#fff;border-radius:8px;padding:3px 9px;font-weight:800}
@@ -90,7 +123,20 @@ footer b{color:var(--vert)}
 .cact .btn{min-height:52px;min-width:52px;padding:0 12px}
 /* ---- file d'attente ---- */
 .queue{position:sticky;top:84px}
-.qlist{display:flex;flex-direction:column;gap:8px;max-height:calc(100dvh - 200px);overflow-y:auto;padding:2px}
+.qwrap{max-height:calc(100dvh - 190px);overflow-y:auto;padding:2px}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.tgr{margin-bottom:8px}
+.tgh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;color:var(--bleu);text-transform:uppercase;font-size:14px;margin:6px 2px 6px;padding-bottom:4px;border-bottom:2px solid var(--ligne)}
+.tgh .pill{background:#e9effc;color:var(--bleu);display:inline-flex;align-items:center;gap:4px}
+.tgh .pill svg{width:16px;height:16px}
+.tgr.fini .tgh{color:var(--gris);border-color:transparent}
+.tgr.fini .tgh .pill{background:var(--g2);color:var(--vert)}
+.qmini{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.55);color:var(--gris);font-size:14px;min-height:40px}
+.qmini.jeu{background:#e9effc;color:var(--bleu);font-weight:700}
+.qmini .qml{display:grid;place-items:center;width:30px;flex:none}
+.qmini .qml svg{width:18px;height:18px;color:var(--vert)}
+.qmini .tn{background:var(--bleu);color:#fff;border-radius:6px;padding:1px 6px;font-size:12px}
+.qmini i{font-style:normal;font-weight:800;color:var(--bleu);padding:0 4px}
 .qcard{background:#fff;border-radius:14px;border:2px solid var(--ligne);display:flex;align-items:stretch;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .qcard .grip{width:46px;display:grid;place-items:center;color:var(--g1);touch-action:none;border-right:2px solid var(--ligne);flex:none}
 .qcard .qb{padding:8px 10px;flex:1;min-width:0}
@@ -336,11 +382,15 @@ body.fit .cg b{width:1.8em;height:1.8em}
 @media (max-width:900px),(orientation:portrait){
   .tw{grid-template-columns:minmax(0,1fr)}
   .queue{position:static;order:-1}
-  .qlist{max-height:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
-  .qcard{min-width:230px;max-width:260px;touch-action:pan-x}
+  .qwrap{max-height:45vh}
   .prep{grid-template-columns:1fr}
   .deux{grid-template-columns:minmax(0,1fr)}
   .deux .demi.dp{order:-1}
+}
+@media (max-width:700px){
+  .courts{grid-template-columns:minmax(0,1fr)}
+  .courts>*{grid-column:auto!important;grid-row:auto!important}
+  .cell{display:none}
 }
 @media (max-width:620px){
   .tab .tx{display:none}.tab{padding:0 14px}
@@ -401,12 +451,12 @@ body.fit .cg b{width:1.8em;height:1.8em}
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.5.1</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.6.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.5.1';
+const VERSION = '1.6.0';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -445,6 +495,8 @@ const P = {
   installer: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/>',
   partage: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
   sifflet: '<path d="M3 10h10l7-3v4l-4 1a5 5 0 1 1-10 1"/><circle cx="9" cy="14" r="1.3" fill="currentColor"/>',
+  plan: '<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/>',
+  tourner: '<path d="M20 12a8 8 0 1 1-3-6.3"/><path d="M20 4v5h-5"/>',
   liste: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
 };
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
@@ -486,6 +538,7 @@ if (onglet === 'prep' && !deverrouille) onglet = 'terrains';
 let selQ = null;
 let selSlot = null;
 let selPt = null;
+let planEdit = false;
 let proj = false;
 try { proj = localStorage.getItem(CLE + '-proj') === '1'; } catch (e) { }
 let CACHE = new Map();
@@ -852,7 +905,7 @@ function fileAttente() {
     const r = resultat(m);
     const fa = fin[r.A] || 0, fb = fin[r.B] || 0;
     return { m, r, busy: enJeu.has(r.A) || enJeu.has(r.B), cle1: Math.max(fa, fb), cle2: Math.min(fa, fb), depuis: Math.max(fa, fb) };
-  }).sort((x, y) => (x.busy - y.busy) || (rang(x.m) - rang(y.m)) || (x.cle1 - y.cle1) || (x.cle2 - y.cle2) || ((x.m.round || 0) - (y.m.round || 0)) || ((x.m.pool || 0) - (y.m.pool || 0)) || (x.m.no - y.m.no));
+  }).sort((x, y) => (x.busy - y.busy) || (rang(x.m) - rang(y.m)) || ((x.m.round || 0) - (y.m.round || 0)) || (x.cle1 - y.cle1) || (x.cle2 - y.cle2) || ((x.m.pool || 0) - (y.m.pool || 0)) || (x.m.no - y.m.no));
 }
 
 /* ---------- actions ---------- */
@@ -934,58 +987,120 @@ function ajuster() {
 }
 window.addEventListener('resize', () => requestAnimationFrame(ajuster));
 
-function vueTerrains() {
-  const courts = [];
-  for (let i = 0; i < S.set.courts; i++) {
-    const m = surTerrain(i);
-    if (!m) {
-      courts.push(`<div class="court free ${selQ ? 'cible' : ''}" data-court="${i}" role="button" aria-label="Terrain ${i + 1} libre" title="Terrain ${i + 1} libre"><div class="cnum">Terrain ${i + 1}</div><div class="plus">${ic('plus')}</div></div>`);
-      continue;
-    }
-    const r = resultat(m), c = r.c;
-    let prochain = c.pa.findIndex(x => x === null);
-    const chips = DISC.map((d, k) => {
-      const ok = c.pa[k] !== null, fm = m.mff && m.mff[k];
-      const sc = ok ? (c.pa[k] > c.pb[k] ? `<span class="w">${c.pa[k]}</span>-${c.pb[k]}` : `${c.pa[k]}-<span class="w">${c.pb[k]}</span>`) : '—';
-      return `<button class="chip ${ok ? 'ok' : ''} ${k === prochain ? 'next' : ''}" data-score="${m.id}" data-i="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}${fm ? ' · forfait' : ''}"><span>${d}${fm ? ' ' + ic('drapeau', 'mini') : ''}</span><b>${sc}</b></button>`;
-    }).join('');
-    const ga = c.ta > c.tb || (c.ta === c.tb && c.ma > c.mb), gb = c.tb > c.ta || (c.ta === c.tb && c.mb > c.ma);
-    courts.push(`<div class="court busy" data-court="${i}">
-      <div class="chead"><span class="tn">T${i + 1}</span><span class="lab">${libelle(m)} <small>#${m.no}</small></span><span class="ptsm">${ptsDe(m)} pts</span><span class="timer" data-t0="${m.t0}">${ic('chrono')}<span></span></span></div>
-      <button class="arb ${m.auto ? 'auto' : m.arb ? '' : 'manque'}" data-arb="${m.id}" aria-label="Arbitre" title="Arbitre">${ic('sifflet')}<span>${m.auto ? 'Auto-arbitrage' : m.arb ? esc(arbNom(m.arb)) : 'Arbitre ?'}</span></button>
-      <div class="teams">
-        <div class="tm ${c.n && ga ? 'win' : ''}"><span class="nm">${esc(nomEq(r.A))}</span><span class="ly">${esc(T(r.A)?.ly)}</span><span class="tot">${c.ta} <small>· ${c.ma} m</small></span></div>
-        <div class="vs">–</div>
-        <div class="tm ${c.n && gb ? 'win' : ''}"><span class="nm">${esc(nomEq(r.B))}</span><span class="ly">${esc(T(r.B)?.ly)}</span><span class="tot">${c.tb} <small>· ${c.mb} m</small></span></div>
-      </div>
-      <div class="chips">${chips}</div>
-      <div class="cact">
-        <button class="btn blanc" data-forfait="${m.id}" aria-label="Forfait" title="Forfait">${ic('drapeau')}</button>
-        <button class="btn blanc" data-retirer="${m.id}" aria-label="Remettre en attente" title="Remettre en attente">${ic('retour')}</button>
-      </div>
-    </div>`);
+/* ---------- plan de salle ---------- */
+// Jusqu'à 3 terrains de large ; chaque terrain a une case (pos) et une orientation (l = paysage, p = portrait)
+function plan() {
+  const n = S.set.courts;
+  let p = S.set.plan;
+  if (!p) p = S.set.plan = { cols: Math.min(3, n), pos: [], ori: [] };
+  p.pos = p.pos.slice(0, n); p.ori = p.ori.slice(0, n);
+  while (p.pos.length < n) { let k = 0; while (p.pos.includes(k)) k++; p.pos.push(k); p.ori.push('l'); }
+  return p;
+}
+function tasserPlan() {
+  const p = plan();
+  p.pos.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]).forEach(([, i], k) => p.pos[i] = k);
+}
+function deplacerTerrain(i, cible) {
+  const p = plan();
+  if (cible.type === 'court') { if (cible.i === i) return; [p.pos[i], p.pos[cible.i]] = [p.pos[cible.i], p.pos[i]]; }
+  else { const j = p.pos.indexOf(cible.k); if (j >= 0) p.pos[j] = p.pos[i]; p.pos[i] = cible.k; }
+  change();
+}
+// Dessin d'un terrain de badminton aux vraies proportions (13,40 m × 6,10 m), lignes de simple et de double
+function svgTerrain(ori) {
+  const L = `<rect x="-40" y="-40" width="1420" height="690" class="sol"/>
+    <g class="lignes"><rect x="0" y="0" width="1340" height="610"/>
+    <path d="M0 46H1340M0 564H1340M76 0V610M1264 0V610M472 0V610M868 0V610M0 305H472M868 305H1340"/></g>
+    <line x1="670" y1="-30" x2="670" y2="640" class="filet"/><circle cx="670" cy="-30" r="12" class="poteau"/><circle cx="670" cy="640" r="12" class="poteau"/>`;
+  return ori === 'p'
+    ? `<svg viewBox="-40 -40 690 1420" aria-hidden="true"><g transform="translate(610,0) rotate(90)">${L}</g></svg>`
+    : `<svg viewBox="-40 -40 1420 690" aria-hidden="true">${L}</svg>`;
+}
+const place = (p, i) => `grid-column:${p.pos[i] % p.cols + 1};grid-row:${Math.floor(p.pos[i] / p.cols) + 1}`;
+function carteTerrain(i, p) {
+  const m = surTerrain(i), ori = p.ori[i];
+  const outilsPlan = planEdit ? `<span class="cgrip" aria-label="Déplacer le terrain" title="Déplacer le terrain">${ic('grip')}</span>
+      <button class="btn blanc mini" data-rot="${i}" aria-label="Tourner le terrain" title="Tourner le terrain">${ic('tourner')}</button>` : '';
+  if (!m) {
+    return `<div class="court free ori-${ori} ${selQ && !planEdit ? 'cible' : ''} ${planEdit ? 'edit' : ''}" data-court="${i}" style="${place(p, i)}" role="button" aria-label="Terrain ${i + 1} libre" title="Terrain ${i + 1} libre">
+      <div class="chead"><span class="tn">T${i + 1}</span><span class="lab"></span>${outilsPlan}</div>
+      <div class="corps"><div class="plateau">${svgTerrain(ori)}<div class="libre"><span>Terrain ${i + 1}</span>${planEdit ? '' : `<b>${ic('plus')}</b>`}</div></div></div></div>`;
   }
+  const r = resultat(m), c = r.c;
+  const prochain = c.pa.findIndex(x => x === null);
+  const chips = DISC.map((d, k) => {
+    const ok = c.pa[k] !== null, fm = m.mff && m.mff[k];
+    const sc = ok ? (c.pa[k] > c.pb[k] ? `<span class="w">${c.pa[k]}</span>-${c.pb[k]}` : `${c.pa[k]}-<span class="w">${c.pb[k]}</span>`) : '—';
+    return `<button class="chip ${ok ? 'ok' : ''} ${k === prochain ? 'next' : ''}" data-score="${m.id}" data-i="${k}" aria-label="${DISC_NOM[k]}" title="${DISC_NOM[k]}${fm ? ' · forfait' : ''}"><span>${d}${fm ? ' ' + ic('drapeau', 'mini') : ''}</span><b>${sc}</b></button>`;
+  }).join('');
+  const ga = c.n && (c.ta > c.tb || (c.ta === c.tb && c.ma > c.mb)), gb = c.n && (c.tb > c.ta || (c.ta === c.tb && c.mb > c.ma));
+  const moitie = (cote, id, tot, mg, gagne) => `<div class="moitie ${cote} ${gagne ? 'win' : ''}"><span class="nm">${esc(nomEq(id))}</span><span class="ly">${esc(T(id)?.ly)}</span><span class="tot">${tot}<small> · ${mg} m</small></span></div>`;
+  return `<div class="court busy ori-${ori} ${planEdit ? 'edit' : ''}" data-court="${i}" style="${place(p, i)}">
+    <div class="chead"><span class="tn">T${i + 1}</span><span class="lab">${libelle(m)} <small>#${m.no}</small></span><span class="ptsm">${ptsDe(m)}</span><span class="timer" data-t0="${m.t0}">${ic('chrono')}<span></span></span>
+      ${planEdit ? outilsPlan : `<button class="btn blanc mini" data-forfait="${m.id}" aria-label="Forfait" title="Forfait">${ic('drapeau')}</button><button class="btn blanc mini" data-retirer="${m.id}" aria-label="Remettre en attente" title="Remettre en attente">${ic('retour')}</button>`}</div>
+    <button class="arb ${m.auto ? 'auto' : m.arb ? '' : 'manque'}" data-arb="${m.id}" aria-label="Arbitre" title="Arbitre">${ic('sifflet')}<span>${m.auto ? 'Auto-arbitrage' : m.arb ? esc(arbNom(m.arb)) : 'Arbitre ?'}</span></button>
+    <div class="corps">
+      <div class="plateau">${svgTerrain(ori)}${moitie('a', r.A, c.ta, c.ma, ga)}${moitie('b', r.B, c.tb, c.mb, gb)}</div>
+      <div class="chips">${chips}</div>
+    </div></div>`;
+}
+/* ---------- file d'attente rangée par tour ---------- */
+function groupesTours() {
+  const file = fileAttente(), parId = new Map(file.map(x => [x.m.id, x]));
+  const cle = m => m.kind === 'poule' ? 'p' + String(m.round).padStart(2, '0') : 'f' + String(m.round).padStart(2, '0') + (m.kind === 'tab' ? 'a' : 'b');
+  const nom = m => m.kind === 'poule' ? `Tour ${m.round + 1}` : `${m.kind === 'tab' ? 'Principal' : 'Repêchage'} · tour ${m.round}`;
+  const g = new Map();
+  S.meetings.forEach(m => {
+    const r = resultat(m);
+    if (!r.A || !r.B || r.A === 'BYE' || r.B === 'BYE') return;
+    const k = cle(m);
+    if (!g.has(k)) g.set(k, { nom: nom(m), items: [] });
+    const etat = r.done ? 3 : (m.court !== null ? 2 : (parId.get(m.id)?.busy ? 1 : 0));
+    g.get(k).items.push({ m, r, etat, q: parId.get(m.id) });
+  });
+  return [...g.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([, x]) => {
+    x.items.sort((a, b) => a.etat - b.etat || (a.etat < 2 ? file.indexOf(a.q) - file.indexOf(b.q) : a.m.no - b.m.no));
+    x.fini = x.items.every(it => it.etat === 3);
+    return x;
+  });
+}
+function vueTerrains() {
+  const p = plan();
+  const lignes = Math.floor(Math.max(0, ...p.pos) / p.cols) + 1 + (planEdit ? 1 : 0);
+  let cases = '';
+  if (planEdit) for (let k = 0; k < lignes * p.cols; k++) if (!p.pos.includes(k)) cases += `<div class="cell" data-cell="${k}" style="grid-column:${k % p.cols + 1};grid-row:${Math.floor(k / p.cols) + 1}">${ic('plus')}</div>`;
+  const courts = Array.from({ length: S.set.courts }, (_, i) => carteTerrain(i, p)).join('');
+  const barre = `<div class="planbar">
+    <button class="btn ${planEdit ? 'vert' : 'blanc'} mini" data-plan aria-label="Plan de la salle" title="Plan de la salle">${ic(planEdit ? 'ok' : 'plan')}</button>
+    ${planEdit ? `<span class="seg petit">${[1, 2, 3].map(n => `<button class="${p.cols === n ? 'on' : ''}" data-cols="${n}" aria-label="${n} terrain(s) de large" title="${n} terrain(s) de large">${n}</button>`).join('')}</span>
+      ${stepper('courts', S.set.courts, 1, 16)}` : ''}</div>`;
   let file;
   if (!S.started) {
     file = `<div class="vide">${S.teams.length ? `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px"><span class="pill" style="background:var(--g2)">${ic('equipes')} ${S.teams.length}</span>${S.pools ? `<span class="pill" style="background:var(--g2)">${ic('classement')} ${S.pools.length}</span>` : ''}</div>` : ''}<button class="btn gros" data-ouvrir-prep aria-label="Préparer le tournoi" title="Préparer le tournoi">${ic('reglages')} Préparer</button></div>`;
   } else {
-    const q = fileAttente();
-    if (!q.length) {
-      const enCours = S.meetings.some(m => m.court !== null && !resultat(m).done);
-      file = `<div class="vide">${poulesFinies() && !S.final ? `<button class="btn gros vert" data-onglet="tableau" aria-label="Tableau final" title="Tableau final">${ic('coupe')}</button>` : (enCours ? ic('chrono') : ic('coupe'))}</div>`;
-    } else {
-      file = `<div class="qlist">${q.map(x => {
-        const att = x.depuis ? `<span class="wait" data-since="${x.depuis}"></span>` : '';
-        return `<div class="qcard ${x.busy ? 'busy' : ''} ${selQ === x.m.id ? 'sel' : ''}" data-q="${x.m.id}" role="button" aria-label="${esc(nomEq(x.r.A))} contre ${esc(nomEq(x.r.B))}" title="Glisser sur un terrain libre">
-          <div class="grip">${x.busy ? ic('chrono') : ic('grip')}</div>
-          <div class="qb"><div class="ql"><span>${libelle(x.m)} #${x.m.no}</span>${att}</div>
-          <div class="qt">${esc(nomEq(x.r.A))}<i>vs</i>${esc(nomEq(x.r.B))}</div></div></div>`;
-      }).join('')}</div>`;
-    }
+    const gs = groupesTours();
+    const reste = gs.some(x => !x.fini);
+    if (!reste) file = `<div class="vide">${poulesFinies() && !S.final ? `<button class="btn gros vert" data-onglet="tableau" aria-label="Tableau final" title="Tableau final">${ic('coupe')}</button>` : ic('coupe')}</div>`;
+    else file = `<div class="qwrap">${gs.map(x => {
+      const nf = x.items.filter(it => it.etat === 3).length;
+      return `<div class="tgr ${x.fini ? 'fini' : ''}"><div class="tgh"><span>${x.nom}</span><span class="pill">${x.fini ? ic('ok') : ''}${nf}/${x.items.length}</span></div>
+        ${x.fini ? '' : `<div class="qlist">${x.items.map(it => {
+          if (it.etat >= 2) {
+            const c = it.r.c;
+            return `<button class="qmini ${it.etat === 2 ? 'jeu' : ''}" data-edit="${it.m.id}"><span class="qml">${it.etat === 2 ? `<b class="tn">T${it.m.court + 1}</b>` : ic('ok')}</span><span class="qmt">${esc(nomEq(it.r.A))} <i>${it.etat === 3 ? c.ta + '–' + c.tb : 'vs'}</i> ${esc(nomEq(it.r.B))}</span></button>`;
+          }
+          const att = it.q.depuis ? `<span class="wait" data-since="${it.q.depuis}"></span>` : '';
+          return `<div class="qcard ${it.etat === 1 ? 'busy' : ''} ${selQ === it.m.id ? 'sel' : ''}" data-q="${it.m.id}" role="button" aria-label="${esc(nomEq(it.r.A))} contre ${esc(nomEq(it.r.B))}" title="Glisser sur un terrain libre">
+            <div class="grip">${it.etat === 1 ? ic('chrono') : ic('grip')}</div>
+            <div class="qb"><div class="ql"><span>${libelle(it.m)} #${it.m.no}</span>${att}</div>
+            <div class="qt">${esc(nomEq(it.r.A))}<i>vs</i>${esc(nomEq(it.r.B))}</div></div></div>`;
+        }).join('')}</div>`}</div>`;
+    }).join('')}</div>`;
   }
   const nQ = S.started ? fileAttente().filter(x => !x.busy).length : 0;
-  return `<div class="tw"><section class="courts">${courts.join('')}</section>
-    <aside class="queue"><div class="bandeau">${ic('chrono')} En attente<span class="sp"></span><span class="pill">${nQ}</span></div>${file}</aside></div>`;
+  return `<div class="tw"><section class="salle">${barre}<div class="courts ${planEdit ? 'edit' : ''}" style="--cols:${p.cols}">${cases}${courts}</div></section>
+    <aside class="queue"><div class="bandeau">${ic('chrono')} À jouer<span class="sp"></span><span class="pill">${nQ}</span></div>${file}</aside></div>`;
 }
 
 function ligneRencontre(m) {
@@ -1323,7 +1438,8 @@ function aide() {
     ['reglages', '<b>Préparation</b> (code, 0000 au départ) : terrains, points en poules et en tableau (7, 11 ou 15), sortants par poule, arbitrage, équipes, lycées et arbitres, tirage au sort, puis Lancer.'],
     ['de', '<b>Tirage</b> : poules de 3 (4 si besoin), en évitant deux équipes du même lycée dans une poule. Pour corriger : glisser une équipe ' + ic('grip') + ' sur une autre (échange) ou sur une autre poule (déplacement), ou toucher l\'équipe puis l\'autre équipe ou le titre de la poule. Possible tant qu\'aucune rencontre de poule n\'a commencé.'],
     ['sifflet', '<b>Arbitres</b> : prénoms des arbitres de chaque équipe dans Préparation. Quand une rencontre arrive sur un terrain, un arbitre d\'une équipe qui ne joue pas est proposé (le moins sollicité). Toucher la ligne ' + ic('sifflet') + ' pour en changer ou passer en auto-arbitrage.'],
-    ['grip', '<b>File d\'attente</b> : glisser une rencontre sur un terrain libre, ou la toucher puis toucher le terrain. Les équipes qui attendent depuis le plus longtemps sont en tête.'],
+    ['grip', '<b>À jouer</b> : rencontres rangées par tour (Tour 1, Tour 2…). Glisser une rencontre sur un terrain libre, ou la toucher puis toucher le terrain. Un tour terminé se replie.'],
+    ['plan', '<b>Plan de la salle</b> : ' + ic('plan') + ' puis choisir 1, 2 ou 3 terrains de large, glisser un terrain ' + ic('grip') + ' vers une autre case, ' + ic('tourner') + ' pour le mettre en portrait ou en paysage.'],
     ['volant', '<b>Score</b> : toucher SH, SD, DH, DD ou DMx sur le terrain, puis tourner les deux molettes. ' + ic('drapeau') + ' dans la saisie = forfait sur ce seul match. Après le DMx, rappel du score puis le terrain se libère.'],
     ['drapeau', '<b>Forfait</b> : rencontre perdue 5 matchs à 0. ' + ic('retour') + ' remet la rencontre en attente.'],
     ['classement', '<b>Poules</b> : victoire = plus de points sur la rencontre, puis plus de matchs gagnés. Égalité à 2 : rencontre particulière. À 3 et plus : point average, match average, puis point average DMx, DD, DH, SD, SH. Toucher une rencontre pour corriger.'],
@@ -1438,12 +1554,15 @@ document.addEventListener('click', e => {
   if (d.edit) return editerRencontre(d.edit);
   if (d.renommer) return renommer(d.renommer);
   if (d.court !== undefined && t.classList.contains('free')) {
-    if (glisse) return;
+    if (glisse || planEdit) return;
     if (selQ) return placerSurTerrain(selQ, +d.court);
     const q = fileAttente().find(x => !x.busy);
     if (q) placerSurTerrain(q.m.id, +d.court);
     return;
   }
+  if ('plan' in d) { planEdit = !planEdit; selQ = null; rendre(); return; }
+  if (d.rot !== undefined) { const p = plan(); p.ori[+d.rot] = p.ori[+d.rot] === 'p' ? 'l' : 'p'; change(); return; }
+  if (d.cols) { const p = plan(); p.cols = +d.cols; tasserPlan(); change(); return; }
   if (d.arb) return choisirArbitre(d.arb);
   if (d.poolh !== undefined) { if (selPt) deplacerEquipe(selPt, { type: 'pool', pi: +d.poolh }); return; }
   if (d.ptsset) {
@@ -1459,6 +1578,7 @@ document.addEventListener('click', e => {
     const k = d.pas, lim = { courts: [1, 16], out: [1, maxSortants()] }[k];
     if (k === 'out') S.set.out = sortantsEff();
     S.set[k] = Math.min(lim[1], Math.max(lim[0], S.set[k] + +d.d));
+    if (k === 'courts') plan();
     if (k === 'courts') S.meetings.forEach(m => { if (m.court !== null && m.court >= S.set.courts && !resultat(m).done) { m.court = null; m.t0 = null; } });
     change(); return;
   }
@@ -1497,6 +1617,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); })
 let drag = null, glisse = false;
 document.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
+  const crt = planEdit && e.target.closest('.court[data-court]');
+  if (crt && !e.target.closest('button')) {
+    const grip = !!e.target.closest('.cgrip');
+    if (!grip && e.pointerType !== 'mouse') return;
+    drag = { terrain: true, card: crt, ci: +crt.dataset.court, x: e.clientX, y: e.clientY, grip, souris: true, on: false, busy: false, pid: e.pointerId };
+    if (grip) e.preventDefault();
+    return;
+  }
   const ptc = e.target.closest('.pt[data-pt]');
   if (ptc) {
     const grip = !!e.target.closest('.sgrip');
@@ -1524,7 +1652,7 @@ document.addEventListener('pointermove', e => {
     if (drag.busy) return;
     const colonne = window.matchMedia('(max-width:900px),(orientation:portrait)').matches;
     if (drag.pt && !drag.grip && !drag.souris) return;
-    const ok = drag.slot || drag.pt ? Math.hypot(dx, dy) > 6 : colonne ? (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) : (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy));
+    const ok = drag.slot || drag.pt || drag.terrain ? Math.hypot(dx, dy) > 6 : (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy));
     if ((drag.grip && Math.hypot(dx, dy) > 6) || ok) {
       drag.on = true; glisse = true;
       const r = drag.card.getBoundingClientRect();
@@ -1551,6 +1679,14 @@ document.addEventListener('pointermove', e => {
 function survol(x, y) {
   const sous = document.elementFromPoint(x, y);
   let c;
+  if (drag.terrain) {
+    const e1 = sous && sous.closest('.court[data-court]'), e2 = sous && sous.closest('.cell[data-cell]');
+    c = e1 && +e1.dataset.court !== drag.ci ? e1 : (!e1 ? e2 : null);
+    document.querySelectorAll('.court.over,.cell.over').forEach(x => x !== c && x.classList.remove('over'));
+    if (c) c.classList.add('over');
+    drag.cible = !c ? null : c.dataset.court !== undefined ? { type: 'court', i: +c.dataset.court } : { type: 'cell', k: +c.dataset.cell };
+    return;
+  }
   if (drag.pt) {
     const e1 = sous && sous.closest('.pt[data-pt]'), e2 = sous && sous.closest('.pool[data-pool]');
     c = e1 && e1.dataset.pt !== drag.id ? e1 : (!e1 ? e2 : null);
@@ -1579,12 +1715,15 @@ function finDrag(e, annule) {
   if (d.on) {
     d.g.remove();
     document.body.classList.remove('cible-slot');
-    document.querySelectorAll('.court,.fr,.pt,.pool').forEach(c => c.classList.remove('over', 'cible'));
+    document.querySelectorAll('.court,.fr,.pt,.pool,.cell').forEach(c => c.classList.remove('over', 'cible'));
     if (!annule && d.cible !== null && d.cible !== undefined) {
-      if (d.pt) deplacerEquipe(d.id, d.cible);
+      if (d.terrain) deplacerTerrain(d.ci, d.cible);
+      else if (d.pt) deplacerEquipe(d.id, d.cible);
       else if (d.slot) echanger(d.k, d.s, d.cible); else placerSurTerrain(d.id, d.cible);
     }
     setTimeout(() => glisse = false, 50);
+  } else if (d.terrain) {
+    return;
   } else if (d.pt) {
     if (annule) return;
     if (selPt && selPt !== d.id) deplacerEquipe(selPt, { type: 'pt', id: d.id });
