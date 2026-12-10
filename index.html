@@ -251,6 +251,41 @@ input[type=text]:focus{outline:none;border-color:var(--bleu)}
 .aide svg{color:var(--vert);margin-top:-2px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--txt);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 #print{display:none}
+/* ---- plan de salle à l'échelle : tous les terrains tiennent dans l'écran (jusqu'à 9 terrains sur iPad) ---- */
+.courts{font-size:16px;gap:.75em}
+.courts .court{border-radius:1em;padding:.5em;gap:.45em}
+.courts .chead{font-size:.94em;gap:.4em}
+.courts .chead .tn{border-radius:.5em;padding:.15em .55em}
+.courts .btn.mini{font-size:1em;min-height:2.5em;min-width:2.5em;padding:0 .4em;border-radius:.6em}
+.courts .btn.mini svg.i{width:1.4em;height:1.4em}
+.courts .cgrip{width:2.5em;height:2.5em;border-radius:.6em}
+.courts .cgrip svg{width:1.4em;height:1.4em}
+.courts .timer svg{width:1.1em;height:1.1em}
+.courts .ptsm{font-size:.75em;padding:.15em .4em}
+.courts .arb{min-height:2.6em;font-size:.94em;gap:.5em;padding:0 .6em;border-radius:.6em}
+.courts .arb svg{width:1.4em;height:1.4em}
+.courts .corps{gap:.4em}
+.courts .ori-p .corps{gap:.5em}
+.courts .plateau{border-radius:.5em}
+.courts .ori-l .plateau{width:min(100%,19em);margin:0 auto}
+.courts .court.free .corps{align-items:center}
+.courts .ori-p .plateau{height:21em}
+.courts .moitie{padding:.25em}
+.courts .moitie .nm{font-size:1.06em}
+.courts .moitie .ly{font-size:.75em}
+.courts .moitie .tot{font-size:1.75em}
+.courts .moitie .tot small{font-size:.46em}
+.courts .libre{font-size:1.25em;gap:.3em}
+.courts .libre b{width:2.8em;height:2.8em}
+.courts .libre b svg{width:1.7em;height:1.7em}
+.courts .chips{gap:.4em}
+.courts .chip{min-height:3.9em;border-radius:.75em;border-width:2px}
+.courts .chip span{font-size:.875em}
+.courts .chip b{font-size:1.06em}
+.courts .chip svg.i.mini{width:.9em;height:.9em}
+.courts .ori-p .chip{min-height:3.6em}
+.courts .cell{min-height:9em;border-radius:1em}
+.courts .cell svg{width:1.8em;height:1.8em}
 .hbtn.on{background:rgba(255,255,255,.25);box-shadow:inset 0 -4px 0 #fff}
 /* ---- molette graduée ---- */
 .rouew{position:relative;margin-top:6px;--vis:5}
@@ -379,10 +414,12 @@ body.fit .prog{font-size:3em}
 body.fit .classgen{grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:.3em}
 body.fit .cg{padding:.25em .6em;gap:.5em}
 body.fit .cg b{width:1.8em;height:1.8em}
+@media (max-width:960px){.tab .tx{display:none}.tab{padding:0 14px}}
+@media (max-width:1150px){.tw{grid-template-columns:minmax(0,1fr) 270px}.qcard .qt{font-size:15px}.qcard .grip{width:38px}}
 @media (max-width:900px),(orientation:portrait){
   .tw{grid-template-columns:minmax(0,1fr)}
   .queue{position:static;order:-1}
-  .qwrap{max-height:45vh}
+  .qwrap{max-height:24vh}
   .prep{grid-template-columns:1fr}
   .deux{grid-template-columns:minmax(0,1fr)}
   .deux .demi.dp{order:-1}
@@ -445,18 +482,19 @@ body.fit .cg b{width:1.8em;height:1.8em}
   <button class="logo" id="logo" aria-label="Accueil : terrains" title="Accueil : terrains"><img src="icon-192.png" alt=""><span>BadUNSS</span></button>
   <nav id="nav"></nav>
   <button class="hbtn" id="bInstall" aria-label="Installer l'appli" title="Installer l'appli" hidden></button>
+  <button class="hbtn" id="bPlan" data-plan aria-label="Plan de la salle" title="Plan de la salle" hidden></button>
   <button class="hbtn" id="bProj" aria-label="Affichage projection" title="Affichage projection"></button>
   <button class="hbtn" id="bPrint" aria-label="Imprimer les résultats" title="Imprimer les résultats"></button>
   <button class="hbtn" id="bPrep" aria-label="Préparation (code)" title="Préparation (code)"></button>
   <button class="hbtn q" id="bAide" aria-label="Aide" title="Aide">?</button>
 </header>
 <main id="main"></main>
-<footer><span>v1.6.1</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
+<footer><span>v1.7.0</span><span>by Quentin Delisle · <b>N'EPS</b></span></footer>
 <div id="print"></div>
 
 <script>
 'use strict';
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const CLE = 'badunss-v1';
 const DISC = ['SH', 'SD', 'DH', 'DD', 'DMx'];
 const DISC_NOM = ['Simple Homme', 'Simple Dame', 'Double Homme', 'Double Dame', 'Double Mixte'];
@@ -964,6 +1002,9 @@ function rendre() {
   document.body.classList.toggle('proj', proj);
   document.body.classList.toggle('fit', ajustable());
   $('#bProj').classList.toggle('on', proj);
+  $('#bPlan').hidden = onglet !== 'terrains';
+  $('#bPlan').innerHTML = ic(planEdit ? 'ok' : 'plan');
+  $('#bPlan').classList.toggle('on', planEdit);
   $('#main').innerHTML = `<div id="vue">${f()}</div>`;
   memoUI();
   majChronos();
@@ -972,7 +1013,20 @@ function rendre() {
 // Mode projection : la page Poules ou Tableau final tient en entier dans l'écran
 // Poules et Tableau final : toute la page tient dans l'écran, sans défilement (tablette, PC, projection)
 const ajustable = () => ['classement', 'tableau'].includes(onglet) && (proj || window.innerWidth >= 700);
+// Terrains : la salle entière (jusqu'à 3 × 3 terrains) tient dans l'écran, sans défilement
+function ajusterSalle() {
+  const co = document.querySelector('.courts');
+  if (!co) return;
+  co.style.fontSize = '';
+  if (onglet !== 'terrains' || window.innerWidth < 700) return;
+  const limite = window.innerHeight - $('footer').offsetHeight - (parseFloat(getComputedStyle($('#main')).paddingBottom) || 0) - 2;
+  const deborde = () => co.getBoundingClientRect().bottom + window.scrollY > limite || co.scrollWidth > co.clientWidth + 1;
+  let f = 16;
+  co.style.fontSize = f + 'px';
+  while (f > 7 && deborde()) { f -= 0.5; co.style.fontSize = f + 'px'; }
+}
 function ajuster() {
+  ajusterSalle();
   const main = $('#main'), vue = $('#vue');
   if (!vue) return;
   document.body.classList.toggle('fit', ajustable());
@@ -1071,8 +1125,8 @@ function vueTerrains() {
   let cases = '';
   if (planEdit) for (let k = 0; k < lignes * p.cols; k++) if (!p.pos.includes(k)) cases += `<div class="cell" data-cell="${k}" style="grid-column:${k % p.cols + 1};grid-row:${Math.floor(k / p.cols) + 1}">${ic('plus')}</div>`;
   const courts = Array.from({ length: S.set.courts }, (_, i) => carteTerrain(i, p)).join('');
-  const barre = `<div class="planbar">
-    <button class="btn ${planEdit ? 'vert' : 'blanc'} mini" data-plan aria-label="Plan de la salle" title="Plan de la salle">${ic(planEdit ? 'ok' : 'plan')}</button>
+  const barre = !planEdit ? '' : `<div class="planbar">
+    <button class="btn vert mini" data-plan aria-label="Terminer le plan" title="Terminer le plan">${ic('ok')}</button>
     ${planEdit ? `<span class="seg petit">${[1, 2, 3].map(n => `<button class="${p.cols === n ? 'on' : ''}" data-cols="${n}" aria-label="${n} terrain(s) de large" title="${n} terrain(s) de large">${n}</button>`).join('')}</span>
       ${stepper('courts', S.set.courts, 1, 16)}` : ''}</div>`;
   let file;
